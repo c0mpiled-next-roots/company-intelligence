@@ -55,6 +55,11 @@
   .blocked{flex:1;height:40px}
   .probbox{flex:1}
   .mini3{display:grid;grid-template-columns:repeat(3,1fr);gap:72px;align-items:end}
+  .mini2{display:grid;grid-template-columns:repeat(2,1fr);gap:120px;align-items:end}
+  .dots i.used{background:var(--amber);box-shadow:0 0 9px rgba(255,176,32,.55)}
+  .modelchip{display:flex;flex-direction:column;align-items:center;gap:12px;border:2px solid var(--amber);border-radius:18px;padding:34px 64px;background:rgba(255,176,32,.06)}
+  .modelchip b{font-size:48px;font-weight:600}
+  .modelchip span{font-size:26px;color:var(--dim)}
   .mini{display:flex;flex-direction:column;justify-content:flex-end;gap:24px;height:330px}
   .cap{font-size:27px;line-height:1.35;color:var(--fg)}
   .fromcap{font-size:24px;color:var(--dim);letter-spacing:.06em}
@@ -81,6 +86,7 @@
   .dots{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:var(--gap);width:100%}
   #dots-a{--cols:20;--gap:3px}
   #dots-b{--cols:50;--gap:5px}
+  #dots-c{--cols:40;--gap:4px}
   .dots i{aspect-ratio:1;border-radius:50%;background:#2a3348;transition:background .5s ease,box-shadow .5s ease}
   .dots.lit i{background:var(--amber);box-shadow:0 0 9px rgba(255,176,32,.55)}
   .dots i.one{background:var(--amber);box-shadow:0 0 14px rgba(255,176,32,.9)}
@@ -157,7 +163,7 @@
   <section class="slide" data-slide="problem">
     <div class="probwrap">
       <h2 class="headline" data-beat="1"
-          data-t="A manufacturer's most valuable knowledge is the one thing it <em>can't let out</em>.|製造業で一番価値のある知見ほど、<em>外に出せない</em>。"></h2>
+          data-t="Our most valuable knowledge is <em>confidential</em>.<br>AI can't see it.|一番価値のある知見ほど<em>社外秘</em>。<br>AIには見えない。"></h2>
 
       <div class="probrow">
         <div class="outside" data-beat="2">
@@ -258,6 +264,49 @@
     </div>
   </section>
 
+  <!-- 0:07 UNUSED -->
+  <section class="slide" data-slide="unused">
+    <div class="probwrap">
+      <h2 class="headline" data-beat="1"
+          data-t="A mountain of it — and almost none of it is <em>used</em>|山ほどあるのに、ほとんど<em>使われていない</em>"></h2>
+      <div class="boundary probbox" data-beat="1" style="width:1500px">
+        <div class="btag" data-t="Confidential — never leaves the company|社外秘 — 社外に出ない"></div>
+        <div class="mini2">
+          <div class="mini">
+            <div class="stack" id="stack2"></div>
+            <div>
+              <div class="axis" id="axis2"></div>
+              <div class="span-label"><span data-t="100 years|100年"></span><span data-t="today|現在"></span></div>
+            </div>
+            <p class="cap" data-t="100 years of design and failure records|100年分の設計と不具合の記録"></p>
+          </div>
+          <div class="mini">
+            <div class="people">
+              <div class="dots" id="dots-c"></div>
+            </div>
+            <p class="cap" data-t="200,000 people|20万人の経験"></p>
+            <p class="dotnote" data-t="1 dot &#8776; 1,000 people · lit = actually used|1ドット &#8776; 1,000人 · 点灯 = 実際に使われている"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 0:20 BRIDGE -->
+  <section class="slide" data-slide="bridge">
+    <div class="probwrap">
+      <h2 class="headline" data-beat="1"
+          data-t="So we brought an open-weight model <em>inside the wall</em>|だから、open-weightのモデルを<em>壁の内側</em>に置いた"></h2>
+      <div class="boundary probbox" data-beat="1" style="width:1500px;height:420px;display:grid;place-items:center">
+        <div class="btag" data-t="Confidential — never leaves the company|社外秘 — 社外に出ない"></div>
+        <div class="modelchip">
+          <b data-t="Open-weight model|Open-weightモデル"></b>
+          <span data-t="runs inside the company|社内で動く"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 0:25–1:12 app -->
   <section class="slide" data-slide="cut">
     <div class="cut">
@@ -316,24 +365,18 @@
 <script>
 // ---------- steps: 1 step = 1 narration beat ----------
 const STEPS = [
-  { slide:'title',   beat:0, t:'0:00',
-    en:'Own your intelligence.',
-    ja:'Own your intelligence.' },
-  { slide:'problem', beat:1, t:'0:03',
-    en:"We're Toyota engineers. Our most valuable knowledge is the one thing we can't let out.",
-    ja:'私たちはトヨタのエンジニアです。一番価値のある知見ほど、社外秘で外に出せない。' },
-  { slide:'problem', beat:2, t:'0:08',
-    en:'The AI never sees it.',
-    ja:'だからAIに載らない。' },
-  { slide:'problem', beat:3, t:'0:11',
-    en:'A hundred years, kaizen, 200,000 people — all locked inside.',
-    ja:'100年の知見も、KAIZENも、20万人の経験も、社内に閉じたまま。' },
-  { slide:'loop',    beat:1, t:'0:16',
-    en:'Our answer: open-weight models, running inside the company. Nothing leaves.',
-    ja:'答えは、open-weightのモデルを社内に置くこと。知見は外に出ないまま、' },
-  { slide:'loop',    beat:2, t:'0:21',
-    en:'One rejection, and the whole company learns.',
-    ja:'一人の却下が、会社の知能になる。' },
+  { slide:'problem', beat:2, t:'0:00',
+    en:"We're Toyota engineers. Our most valuable knowledge is confidential — so we can't give it to AI.",
+    ja:'私たちはトヨタのエンジニアです。社内限の情報は、AIに読ませられません。' },
+  { slide:'unused',  beat:1, t:'0:07',
+    en:"And there's a mountain of it: a hundred years of design and failure records, and the experience of 200,000 people.",
+    ja:'でも中には山ほどある。100年分の設計と不具合の記録、20万人の経験。' },
+  { slide:'unused',  beat:2, t:'0:15',
+    en:"Most of it sits unused — in old files and in people's heads.",
+    ja:'そのほとんどが、使われないまま眠っています。' },
+  { slide:'bridge',  beat:1, t:'0:20',
+    en:'So we brought an open-weight model inside the wall.',
+    ja:'だから、open-weightのモデルを社内に置きました。' },
   { slide:'cut',     beat:0, t:'0:25',
     en:'[ app capture — 0:25 to 1:12 ]',
     ja:'[ アプリの画面収録 — 0:25〜1:12 ]' },
@@ -360,10 +403,24 @@ for (let k = 0; k <= 10; k++) {
   s.style.left = (k * 10) + '%';
   axis.appendChild(s);
 }
-for (const id of ['dots-a', 'dots-b']) {
+const stack2 = document.getElementById('stack2');
+for (let k = 0; k < 24; k++) {
+  const b = document.createElement('i');
+  b.style.height = (18 + Math.pow(k / 23, 1.7) * 82) + '%';
+  stack2.appendChild(b);
+}
+const axis2 = document.getElementById('axis2');
+for (let k = 0; k <= 10; k++) {
+  const s = document.createElement('span');
+  s.style.left = (k * 10) + '%';
+  axis2.appendChild(s);
+}
+for (const id of ['dots-a', 'dots-b', 'dots-c']) {
   const host = document.getElementById(id);
   for (let k = 0; k < 200; k++) host.appendChild(document.createElement('i'));
 }
+// on the unused slide, only a few dots are lit: the knowledge that is actually used
+for (const k of [7, 31, 58, 96, 133, 171]) document.getElementById('dots-c').children[k].classList.add('used');
 // on the mechanism slide, one dot is the engineer who rejected
 document.getElementById('dots-b').children[112].classList.add('one');
 // faint node net behind title / closing
@@ -403,8 +460,8 @@ function render() {
   const loop = document.querySelector('[data-slide="loop"]');
   loop.querySelector('.boundary').classList.toggle('running', step.slide === 'loop');
   document.getElementById('dots-b').classList.toggle('lit', step.slide === 'loop' && step.beat >= 2);
-  // disclaimer: from the first mention of Toyota (in the narration) to the end
-  document.getElementById('disclaimer').classList.toggle('on', i >= 1);
+  // disclaimer: from the first mention of Toyota (in the narration, at 0:00) to the end
+  document.getElementById('disclaimer').classList.toggle('on', i >= 0);
 
   document.getElementById('hud-tc').textContent = step.t;
   document.getElementById('hud-nar').textContent = step[lang];
