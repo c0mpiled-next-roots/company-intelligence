@@ -1,0 +1,46 @@
+{
+  "ja": {
+    "regulation": "UN-R100 改定版(デモ用の想定)",
+    "summary": "電池筐体の近くに取り付く金属部品に、筐体とのクリアランス要件とフランジ根元の R の上限が新設された。",
+    "points": [
+      {
+        "title": "クリアランス要件の新設(5.4.3)",
+        "detail": "電池筐体から 50 mm 以内に取り付く金属部品は、筐体との隙間を 8 mm 以上確保する。"
+      },
+      {
+        "title": "フランジ根元の R の上限(5.4.3.1)",
+        "detail": "上記部品のフランジとハブの境界の R は 3 mm 以下とする。R5 では隙間が 7.2 mm となり満たせない。"
+      },
+      {
+        "title": "強度の確認(6.2.4)",
+        "detail": "R を小さくする場合、衝撃試験の条件で割れがないことを解析または試験で示す。"
+      },
+      {
+        "title": "適用時期(8.1)",
+        "detail": "2027 年以降の新型車から適用する。既存車の改訂時にも適用する。"
+      }
+    ]
+  },
+  "en": {
+    "regulation": "UN-R100 revised (demo assumption)",
+    "summary": "Metal parts mounted near the battery enclosure now have a clearance requirement and an upper limit on the flange-root fillet radius.",
+    "points": [
+      {
+        "title": "New clearance requirement (5.4.3)",
+        "detail": "Metal parts mounted within 50 mm of the battery enclosure must keep at least 8 mm of clearance to it."
+      },
+      {
+        "title": "Fillet radius limit at the flange root (5.4.3.1)",
+        "detail": "The fillet between flange and hub on such parts must be 3 mm or less. R5 leaves only 7.2 mm of clearance."
+      },
+      {
+        "title": "Strength verification (6.2.4)",
+        "detail": "When the fillet is reduced, show by analysis or test that no cracking occurs under impact-test conditions."
+      },
+      {
+        "title": "Effective date (8.1)",
+        "detail": "Applies to new vehicle types from 2027 and to revisions of existing types."
+      }
+    ]
+  }
+}
