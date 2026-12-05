@@ -5,8 +5,9 @@
 
 全体の流れ: タイトル → 資料(課題・仕組み) → デモ → ビジネス(チーム・締め)
 尺: 90秒(デモ 48秒)
+収録する言語: 英語([English narration](#english-narration))。日本語版は意図確認用
 
-## 構成と原稿
+## 構成と原稿(日本語)
 
 | 時間 | 幕 | 画面 | ナレーション |
 |---|---|---|---|
@@ -18,6 +19,30 @@
 | 1:01–1:12 | ② デモ・戻り | 設計画面。Brainノード出現 → Agent v1.1 → アンバー経路 → 再操作で新しい警告 | 戻ると、Brainにノードが増え、法規認証Agentはv1.1、構造設計Agentへの経路ができている。もう一度R3にすると、警告が変わっています。 |
 | 1:12–1:21 | ③ チーム | 3人の顔写真。肩書きはテキストのみ(北河・鈴木「大手自動車メーカー 設計」／高畠「経営20年」)。ロゴは入れない | 私たちは3人。北河と鈴木は、その設計現場そのものにいました。高畠は20年の経営経験。 |
 | 1:21–1:30 | ③ 締め | Brain/Agentのクローズアップ → **Own Your Intelligence** 再掲 | 一人のKAIZENが、20万人の知能になる。社外秘のまま、会社が自分のintelligenceを持つ。 |
+
+## English narration
+
+発表物は英語。日本語は意図の確認用、**こちらが収録する原稿**。
+
+| Time | Act | Narration |
+|---|---|---|
+| 0:00–0:04 | ⓪ Title | Own your intelligence. |
+| 0:04–0:16 | ① Problem | At the automaker we came from: a hundred years of design knowledge, and a culture of kaizen. 200,000 people in Japan. But in 2026, the world is heading toward fewer people. |
+| 0:16–0:25 | ① How it works | Our answer isn't fewer people — it's 200,000, to the power of 200,000. One rejection, and the whole company learns. |
+| 0:25–0:42 | ② Demo・CAD | R5 to R3. The AI stops him. The warning comes from the Company Brain — the company's own record of past failures. "This geometry cracked in 2019." Not a generic model. Its own history. But the engineer has a reason. Reject. "The regulation changed." Ticket 128. |
+| 0:42–1:01 | ② Demo・Factory | From here, a Software Factory we built in advance takes over. It researches the regulation, diffs it against the old version, decides what in the Brain and the Agents to update, and three Agents plan in parallel. Build. QA. If it fails, send it back. Then a human approves, and it deploys. |
+| 1:01–1:12 | ② Demo・Return | Back in the workspace: a new node in the Brain, the regulation Agent at v1.1, a new path to the structures Agent. Try R3 again — the warning has changed. |
+| 1:12–1:21 | ③ Team | There are three of us. Kitagawa and Suzuki lived in that design room. Takabatake brings twenty years of running companies. |
+| 1:21–1:30 | ③ Closing | One person's kaizen becomes the intelligence of 200,000. Confidential, and still growing. A company that owns its own intelligence. |
+
+### 英語版の注意点
+
+- 全体224ワード、約2.5ワード/秒。英語のナレーションはこれが聞き取れる上限で、これ以上詰めると早口に聞こえる
+- **幕の区切りが日本語版と1秒ずれる**。`200,000 to the power of 200,000` は数字を2回読むため8秒に収まらないので、仕組み幕を 0:16–0:25 に延ばし、CAD幕を 0:25 開始にした。この一文がピッチの要なので、ここは削らず尺を回す
+- `200,000` は "two hundred thousand" と読む。"two-hundred K" のような省略はしない
+- 最も詰まっているのは課題幕(33ワード/12秒)。巻いたら `in Japan` を落とす
+- 人名のローマ字表記 (Kitagawa / Suzuki / Takabatake) は本人確認が必要
+- 日本語版を直したら、英語版も必ず同じコミットで直す。片方だけ更新すると収録時にどちらが正か分からなくなる
 
 ## 物語の軸
 
@@ -56,6 +81,6 @@
 
 ## 未確定事項
 
-- **ナレーションの言語**: 発表物は英語指定のため、最終稿は英語が必要。締めの軸となる一文の案: `200,000 people. Not fewer people — 200,000 to the power of 200,000.` 全幕の英語化は日本語の構成確定後に行う
+- **人名のローマ字表記**: Kitagawa / Suzuki / Takabatake は推定。本人確認が必要
 - **「20万人」の定義**: 単体／グループ／国内連結のいずれか未確定。出典を決めてから言い方を揃える(現状は「国内で20万人」)
 - **特定可能性の許容範囲**: 社名とロゴは使わない方針で確定。ただし「100年 + 20万人 + KAIZEN」の組み合わせは実質的に特定可能。社内ルールが社名・商標の使用禁止であれば現状で問題ないが、「特定できる言及の禁止」まで含む場合は、100年・20万人の数字自体を抽象化する(「100年近く」「十数万人規模」)必要がある
