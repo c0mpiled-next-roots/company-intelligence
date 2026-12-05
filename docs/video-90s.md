@@ -28,7 +28,7 @@ This is the narration that gets recorded.
 | 0:25–0:42 | ② Demo・CAD | Design screen. R5→R3 → the Brain node `FLG-2019-10` glows and a line extends to the warning banner → Reject → reason picker → #128 badge | R5 to R3. The AI stops him. The warning comes from the Company Brain — the company's own record of past failures. "This geometry cracked in 2019." Not a generic model. Its own history. But the engineer has a reason. Reject. "The regulation changed." Ticket 128. |
 | 0:42–1:01 | ② Demo・Factory | Factory screen. Steps 1→9. Three-way fan-out, red QA send-back, approval click | From here, a Software Factory we built in advance takes over. It researches the regulation, diffs it against the old version, decides what in the Brain and the Agents to update, and three Agents plan in parallel. Build. QA. If it fails, send it back. Then a human approves, and it deploys. |
 | 1:01–1:12 | ② Demo・Return | Design screen. A Brain node appears → Agent v1.1 → amber route → redo the change, new warning | Back in the workspace: a new node in the Brain, the regulation Agent at v1.1, a new path to the structures Agent. Try R3 again — the warning has changed. |
-| 1:12–1:21 | ③ Team | Three headshots. Roles as text only (Kitagawa, Suzuki: "Design, Toyota Motor Corporation" / Takabatake: "20 years running companies"). No logos | There are three of us. Kitagawa and Suzuki work in that design room. Takabatake brings twenty years of running companies. |
+| 1:12–1:21 | ③ Team | Three headshots with full names: **Masahiro Kitagawa**, **Takuya Suzuki**, **Yuji Takabatake**. Roles as text only (Kitagawa, Suzuki: "Design, Toyota Motor Corporation" / Takabatake: "20 years running companies"). No logos | There are three of us. Kitagawa and Suzuki work in that design room. Takabatake brings twenty years of running companies. |
 | 1:21–1:30 | ③ Closing | Close-up of the Brain/Agents → the contents (node labels, Brain links, routes between Agents) get locked, leaving only the department islands and Agent role types → only those types are copied sideways and, inside another company's silhouette, start growing different routes in different colors → **Own Your Intelligence** again | One person's kaizen becomes the intelligence of 200,000. The intelligence stays ours. The skeleton, everyone's. |
 
 ### Japanese version (for checking intent) / 日本語版(意図確認用)
@@ -41,7 +41,7 @@ This is the narration that gets recorded.
 | 0:25–0:42 | ② デモ・CAD | 設計画面。R5→R3 → Brainの `FLG-2019-10` ノードが発光し、警告バナーへ線が伸びる → Reject → 理由選択 → #128バッジ | R5をR3へ。AIが止めます。根拠はCompany Brain、社内に蓄えた過去の不具合記録です。「この形状は2019年に割れている」。設計者の操作を見て、自社の失敗履歴から警告する。でも設計者には理由がある。Reject。「法規が変わった」。チケット#128。 |
 | 0:42–1:01 | ② デモ・Factory | Factory画面。工程1→9。3並列のfan-out、QA差し戻しの赤、承認クリック | ここからは、事前に組んだSoftware Factoryが動きます。法規を調べ、旧版との差分を取り、Brain・Agentのどこを更新するか決め、3つのAgentが並列で計画する。実装、QA、落ちたら差し戻す。最後は人間の承認でDeploy。 |
 | 1:01–1:12 | ② デモ・戻り | 設計画面。Brainノード出現 → Agent v1.1 → アンバー経路 → 再操作で新しい警告 | 戻ると、Brainにノードが増え、法規認証Agentはv1.1、構造設計Agentへの経路ができている。もう一度R3にすると、警告が変わっています。 |
-| 1:12–1:21 | ③ チーム | 3人の顔写真。肩書きはテキストのみ(北河・鈴木「トヨタ自動車 設計」／高畠「経営20年」)。ロゴは入れない | 私たちは3人。北河と鈴木は、いまもその設計現場にいます。高畠は20年の経営経験。 |
+| 1:12–1:21 | ③ チーム | 3人の顔写真とフルネーム(**Masahiro Kitagawa** / **Takuya Suzuki** / **Yuji Takabatake**)。肩書きはテキストのみ(北河・鈴木「トヨタ自動車 設計」／高畠「経営20年」)。ロゴは入れない | 私たちは3人。北河と鈴木は、いまもその設計現場にいます。高畠は20年の経営経験。 |
 | 1:21–1:30 | ③ 締め | Brain/Agentのクローズアップ → 中身(ノードの文字、Brain の接続、Agent 間の経路)に鍵がかかり、部門の島と Agent の役割の型だけが残る → その型だけが横に複製され、別の会社のシルエットの中で別の経路・別の色に育ち始める → **Own Your Intelligence** 再掲 | 一人のKAIZENが、20万人の知能になる。中身は会社のもの。骨格は、みんなのもの。 |
 
 ### Notes on the English narration / 英語版の注意点
@@ -51,7 +51,7 @@ This is the narration that gets recorded.
 - Read `200,000` as "two hundred thousand". Do not shorten it to "two-hundred K"
 - The closing ends on `The skeleton, everyone's.` and the on-screen **Own Your Intelligence** says the rest. "A company that owns its own intelligence" was dropped: it did not fit in 9 s and the Japanese has no such line. "Intelligence" in `The intelligence stays ours` is the RFS's own word; leave a short pause after it
 - The densest act is the Problem act (30 words / 12 s). If it runs long, drop `in Japan`
-- Romanized names (Kitagawa / Suzuki / Takabatake) need to be confirmed with each person
+- Names: the screen shows full names, given name first (Masahiro Kitagawa / Takuya Suzuki / Yuji Takabatake), so judges can look them up. The narration uses family names only
 - When the narration changes, change English and Japanese in the same commit. If only one side is updated, nobody can tell which is correct at recording time
 
 > - 全体224ワード、約2.5ワード/秒。英語のナレーションはこれが聞き取れる上限で、これ以上詰めると早口に聞こえる
@@ -59,7 +59,7 @@ This is the narration that gets recorded.
 > - `200,000` は "two hundred thousand" と読む。"two-hundred K" のような省略はしない
 > - 締めは `The skeleton, everyone's.` で終え、残りは画面の **Own Your Intelligence** に任せる。"A company that owns its own intelligence" は9秒に入らず日本語にもない文なので削った。`The intelligence stays ours` の intelligence は RFS の言葉。言ったあとに短い間を置く
 > - 最も詰まっているのは課題幕(30ワード/12秒)。巻いたら `in Japan` を落とす
-> - 人名のローマ字表記 (Kitagawa / Suzuki / Takabatake) は本人確認が必要
+> - 人名: 画面は名・姓の順のフルネーム(Masahiro Kitagawa / Takuya Suzuki / Yuji Takabatake)にし、審査員が後で調べられるようにする。ナレーションは名字だけ
 > - ナレーションを直したら、英語版と日本語版を必ず同じコミットで直す。片方だけ更新すると収録時にどちらが正か分からなくなる
 
 ## Story / 物語の軸
@@ -132,8 +132,6 @@ The point that "experts' know-how is confidential" moved from the opening to the
 
 ## Open items / 未確定事項
 
-- **Romanized names**: Kitagawa / Suzuki / Takabatake are guesses. Each person needs to confirm
 - **Source for "200,000 people in Japan"**: the figure is public, and the wording stays "in Japan". Add the source (which report, which scope) before the video is submitted
 
-> - **人名のローマ字表記**: Kitagawa / Suzuki / Takabatake は推定。本人確認が必要
 > - **「国内で20万人」の出典**: 公開情報の数字で、言い方は「国内で」のまま。提出までに出典(どの資料の、どの範囲の数字か)を書き足す
