@@ -46,7 +46,7 @@ This is the narration that gets recorded.
 
 ### Notes on the English narration / 英語版の注意点
 
-- 224 words in total, about 2.5 words/s. This is the upper limit for clear English narration; any denser sounds rushed
+- 224 words in total (numbers counted as spoken), about 2.5 words/s. This is the upper limit for clear English narration; any denser sounds rushed
 - **Act boundaries are 1 s off from the original Japanese timing.** `200,000 to the power of 200,000` reads the number twice and does not fit in 8 s, so the How-it-works act runs 0:16–0:25 and the CAD act starts at 0:25. This sentence is the core of the pitch, so the time comes from elsewhere instead of cutting it
 - Read `200,000` as "two hundred thousand". Do not shorten it to "two-hundred K"
 - The closing ends on `The skeleton, everyone's.` and the on-screen **Own Your Intelligence** says the rest. "A company that owns its own intelligence" was dropped: it did not fit in 9 s and the Japanese has no such line. "Intelligence" in `The intelligence stays ours` is the RFS's own word; leave a short pause after it
@@ -54,7 +54,7 @@ This is the narration that gets recorded.
 - Names: the screen shows full names, given name first (Masahiro Kitagawa / Takuya Suzuki / Yuji Takabatake), so judges can look them up. The narration uses family names only
 - When the narration changes, change English and Japanese in the same commit. If only one side is updated, nobody can tell which is correct at recording time
 
-> - 全体224ワード、約2.5ワード/秒。英語のナレーションはこれが聞き取れる上限で、これ以上詰めると早口に聞こえる
+> - 全体224ワード(数字は読み上げる語数で数える)、約2.5ワード/秒。英語のナレーションはこれが聞き取れる上限で、これ以上詰めると早口に聞こえる
 > - **幕の区切りが元の日本語の尺から1秒ずれる**。`200,000 to the power of 200,000` は数字を2回読むため8秒に収まらないので、仕組み幕を 0:16–0:25 に延ばし、CAD幕を 0:25 開始にした。この一文がピッチの要なので、ここは削らず尺を回す
 > - `200,000` は "two hundred thousand" と読む。"two-hundred K" のような省略はしない
 > - 締めは `The skeleton, everyone's.` で終え、残りは画面の **Own Your Intelligence** に任せる。"A company that owns its own intelligence" は9秒に入らず日本語にもない文なので削った。`The intelligence stays ours` の intelligence は RFS の言葉。言ったあとに短い間を置く
@@ -102,11 +102,11 @@ The point that "experts' know-how is confidential" moved from the opening to the
 
 ## Timing / 時間配分の考え方
 
-- Japanese version: about 535 characters, about 6.3 characters/s. If it runs long, cut "私たちの答えは" from the How-it-works act
+- Japanese version: about 560 characters, about 6.2 characters/s. If it runs long, cut "私たちの答えは" from the How-it-works act
 - The demo is 48 s (CAD 18 s / Factory 19 s / Return 11 s). The CAD act is the longest because it needs time to show that the warning comes from the Company Brain
 - The title is cut at 0:04 and shown again in the 1:21 closing as a sandwich, so even in 90 s the pitch reads as one claim
 
-> - 日本語版は約535字、約6.3字/秒。巻いたら仕組み幕の「私たちの答えは」を削る
+> - 日本語版は約560字、約6.2字/秒。巻いたら仕組み幕の「私たちの答えは」を削る
 > - デモは48秒(CAD 18s / Factory 19s / 戻り 11s)。CAD幕を厚めにしているのは、警告がCompany Brain由来だと見せる時間が必要なため
 > - タイトルは0:04で切り上げ、1:21の締めで再掲してサンドイッチにする。90秒でも主張が1つに見える
 
