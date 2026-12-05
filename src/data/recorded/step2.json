@@ -1,0 +1,58 @@
+{
+  "ja": {
+    "changes": [
+      {
+        "clause": "5.4.3",
+        "before": "クリアランスの個別規定なし(一般要件のみ)",
+        "after": "筐体から 50 mm 以内の金属部品は隙間 8 mm 以上",
+        "impact": "FLG-SUS-001 は筐体から 32 mm に取り付くため対象になる"
+      },
+      {
+        "clause": "5.4.3.1",
+        "before": "R の規定なし",
+        "after": "フランジ根元の R は 3 mm 以下",
+        "impact": "社内推奨の R5 は不適合。R3 が必要になる"
+      },
+      {
+        "clause": "6.2.4",
+        "before": "衝撃試験は電池筐体のみが対象",
+        "after": "周辺の取付部品も割れがないことを確認",
+        "impact": "R3 化で応力集中が増える。FLG-2019-10 の割れ実績があるため、板厚の維持とリブ追加で強度を確保する必要がある"
+      },
+      {
+        "clause": "8.1",
+        "before": "—",
+        "after": "2027 年以降の新型車と既存車の改訂に適用",
+        "impact": "2025 年モデルの次の改訂から対応が必要"
+      }
+    ]
+  },
+  "en": {
+    "changes": [
+      {
+        "clause": "5.4.3",
+        "before": "No specific clearance rule (general requirements only)",
+        "after": "Metal parts within 50 mm of the enclosure keep ≥ 8 mm clearance",
+        "impact": "FLG-SUS-001 mounts 32 mm from the enclosure, so it is in scope"
+      },
+      {
+        "clause": "5.4.3.1",
+        "before": "No fillet radius rule",
+        "after": "Flange-root fillet radius ≤ 3 mm",
+        "impact": "The internal R5 recommendation no longer complies; R3 is required"
+      },
+      {
+        "clause": "6.2.4",
+        "before": "Impact test covers the battery enclosure only",
+        "after": "Mounted parts nearby must also show no cracking",
+        "impact": "R3 raises stress concentration. Given the FLG-2019-10 crack history, keep the thickness and add a rib to secure strength"
+      },
+      {
+        "clause": "8.1",
+        "before": "—",
+        "after": "Applies to new types from 2027 and to revisions of existing types",
+        "impact": "Needed from the next revision of the 2025 model"
+      }
+    ]
+  }
+}

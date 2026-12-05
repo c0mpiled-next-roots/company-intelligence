@@ -1,0 +1,46 @@
+{
+  "ja": {
+    "owner": "agent",
+    "target": "法規認証Agent v1.1",
+    "steps": [
+      {
+        "title": "知識に改定版を加える",
+        "detail": "UN-R100 改定版の 5.4.3 / 5.4.3.1 / 6.2.4 を参照先に追加する。"
+      },
+      {
+        "title": "判定の規則を足す",
+        "detail": "電池筐体から 50 mm 以内の部品で R を変えたら、5.4.3.1 と照合する。"
+      },
+      {
+        "title": "出力の形を決める",
+        "detail": "適合・不適合と、必要な R、強度確認の条件を返す。"
+      },
+      {
+        "title": "版を上げる",
+        "detail": "v1.0 → v1.1。旧版の判断は回帰テストに残す。"
+      }
+    ]
+  },
+  "en": {
+    "owner": "agent",
+    "target": "Regulatory Agent v1.1",
+    "steps": [
+      {
+        "title": "Add the revision to its knowledge",
+        "detail": "Reference clauses 5.4.3 / 5.4.3.1 / 6.2.4 of the revised UN-R100."
+      },
+      {
+        "title": "Add a decision rule",
+        "detail": "When a fillet changes on a part within 50 mm of the enclosure, check it against 5.4.3.1."
+      },
+      {
+        "title": "Define the output",
+        "detail": "Return compliant / non-compliant, the required radius, and the strength check conditions."
+      },
+      {
+        "title": "Bump the version",
+        "detail": "v1.0 → v1.1. Keep the old decisions as regression tests."
+      }
+    ]
+  }
+}

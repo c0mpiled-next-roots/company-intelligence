@@ -107,15 +107,19 @@
   .punch b{color:var(--amber);font-weight:650}
 
   /* ---- team ---- */
-  .team{display:grid;grid-template-columns:repeat(3,320px);gap:80px}
+  .team{display:grid;grid-template-columns:repeat(3,440px);gap:40px}
   .person{text-align:center}
-  .avatar{width:320px;height:320px;border-radius:50%;background:var(--panel);
+  .avatar{width:320px;height:320px;margin:0 auto;border-radius:50%;background:var(--panel);
     display:grid;place-items:center;font-size:84px;color:var(--line);overflow:hidden}
   .avatar img{width:100%;height:100%;object-fit:cover}
   .pname{margin-top:30px;font-size:38px}
   .prole{margin-top:10px;font-size:22px;color:var(--dim);line-height:1.4}
   .teamline{position:absolute;bottom:96px;left:0;right:0;text-align:center;
     font-size:28px;color:var(--amber)}
+
+  .disclaimer{position:absolute;right:40px;bottom:30px;font-size:16px;color:var(--dim);
+    letter-spacing:.02em;opacity:0;transition:opacity .45s ease}
+  .disclaimer.on{opacity:.8}
 
   /* ---- cut card ---- */
   .cut{text-align:center;color:var(--dim)}
@@ -207,7 +211,7 @@
       </div>
 
       <p class="fromcap" data-beat="3"
-         data-t="the automaker we came from|私たちがいた自動車メーカー"></p>
+         data-t="Toyota Motor Corporation|トヨタ自動車"></p>
     </div>
   </section>
 
@@ -271,22 +275,22 @@
     <div class="team">
       <div class="person" data-beat="1">
         <div class="avatar">K</div>
-        <p class="pname" data-t="Kitagawa|北河"></p>
-        <p class="prole" data-t="Design, major automaker|大手自動車メーカー 設計"></p>
+        <p class="pname">Masahiro Kitagawa</p>
+        <p class="prole" data-t="Design, Toyota Motor Corporation|トヨタ自動車 設計"></p>
       </div>
       <div class="person" data-beat="1">
         <div class="avatar">S</div>
-        <p class="pname" data-t="Suzuki|鈴木"></p>
-        <p class="prole" data-t="Design, major automaker|大手自動車メーカー 設計"></p>
+        <p class="pname">Takuya Suzuki</p>
+        <p class="prole" data-t="Design, Toyota Motor Corporation|トヨタ自動車 設計"></p>
       </div>
       <div class="person" data-beat="1">
         <div class="avatar">T</div>
-        <p class="pname" data-t="Takabatake|高畠"></p>
+        <p class="pname">Yuji Takabatake</p>
         <p class="prole" data-t="20 years running companies|経営20年"></p>
       </div>
     </div>
     <p class="teamline" data-beat="1"
-       data-t="Not the people who build the tools. The people who needed them.|作る側ではなく、使う側にいた3人"></p>
+       data-t="Not the people who build the tools. The people who need them.|作る側ではなく、使う側にいる3人"></p>
   </section>
 
   <!-- 1:21 CLOSING -->
@@ -301,6 +305,8 @@
 
 </div>
 
+<p class="disclaimer" id="disclaimer" data-t="Independent project. Not affiliated with Toyota. Demo data is fictional.|独立プロジェクト。トヨタとは無関係。デモのデータは架空です。"></p>
+
 <div id="hud">
   <span class="tc" id="hud-tc">0:00</span>
   <span class="nar" id="hud-nar"></span>
@@ -314,14 +320,14 @@ const STEPS = [
     en:'Own your intelligence.',
     ja:'Own your intelligence.' },
   { slide:'problem', beat:1, t:'0:03',
-    en:"A company's most valuable knowledge is the one thing it can't let out.",
-    ja:'会社で一番価値のある知見ほど、社外秘で外に出せない。' },
+    en:"We're Toyota engineers. Our most valuable knowledge is the one thing we can't let out.",
+    ja:'私たちはトヨタのエンジニアです。一番価値のある知見ほど、社外秘で外に出せない。' },
   { slide:'problem', beat:2, t:'0:08',
-    en:'So the AI never sees it.',
-    ja:'だからAIには載らない。' },
+    en:'The AI never sees it.',
+    ja:'だからAIに載らない。' },
   { slide:'problem', beat:3, t:'0:11',
     en:'A hundred years of design, kaizen, 200,000 people — all locked inside.',
-    ja:'100年分の設計知見も、KAIZENも、20万人の経験も、ぜんぶ社内に閉じたままです。' },
+    ja:'100年の設計知見も、KAIZENも、20万人の経験も、社内に閉じたまま。' },
   { slide:'loop',    beat:1, t:'0:16',
     en:'Our answer: open-weight models, running inside the company. Nothing leaves.',
     ja:'答えは、open-weightのモデルを社内に置くこと。知見は外に出ないまま、' },
@@ -332,8 +338,8 @@ const STEPS = [
     en:'[ app capture — 0:25 to 1:12 ]',
     ja:'[ アプリの画面収録 — 0:25〜1:12 ]' },
   { slide:'team',    beat:1, t:'1:12',
-    en:'There are three of us. Kitagawa and Suzuki lived in that design room. Takabatake brings twenty years of running companies.',
-    ja:'私たちは3人。北河と鈴木は、その設計現場そのものにいました。高畠は20年の経営経験。' },
+    en:'There are three of us. Kitagawa and Suzuki work in that design room. Takabatake brings twenty years of running companies.',
+    ja:'私たちは3人。北河と鈴木は、いまもその設計現場にいます。高畠は20年の経営経験。' },
   { slide:'closing', beat:1, t:'1:20',
     en:'One rejection becomes the intelligence of 200,000 — 200,000, to the power of 200,000. And none of it ever leaves.',
     ja:'一人の却下が、20万人の知能になる。20万人を、20万乗に。しかも、何ひとつ外には出ない。自分の知能を持つ会社へ。' },
@@ -397,6 +403,8 @@ function render() {
   const loop = document.querySelector('[data-slide="loop"]');
   loop.querySelector('.boundary').classList.toggle('running', step.slide === 'loop');
   document.getElementById('dots-b').classList.toggle('lit', step.slide === 'loop' && step.beat >= 2);
+  // disclaimer: from the first mention of Toyota to the end
+  document.getElementById('disclaimer').classList.toggle('on', i >= 1);
 
   document.getElementById('hud-tc').textContent = step.t;
   document.getElementById('hud-nar').textContent = step[lang];

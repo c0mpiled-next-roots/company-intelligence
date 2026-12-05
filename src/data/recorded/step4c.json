@@ -1,0 +1,46 @@
+{
+  "ja": {
+    "owner": "route",
+    "target": "経路 法規認証 → 構造設計",
+    "steps": [
+      {
+        "title": "経路を追加する",
+        "detail": "きっかけは R の変更。法規認証Agent から構造設計Agent に相談する。"
+      },
+      {
+        "title": "渡す内容を決める",
+        "detail": "必要な R、クリアランス、強度確認の条件を渡す。"
+      },
+      {
+        "title": "対策を返す",
+        "detail": "構造設計Agent が、板厚 10 mm 維持とリブ追加で強度を確保する案を返す。"
+      },
+      {
+        "title": "警告に出所を添える",
+        "detail": "警告文の末尾に、協議した Agent の名前を表示する。"
+      }
+    ]
+  },
+  "en": {
+    "owner": "route",
+    "target": "Route Regulatory → Structural",
+    "steps": [
+      {
+        "title": "Add the route",
+        "detail": "Triggered by a fillet change; the Regulatory Agent consults the Structural Agent."
+      },
+      {
+        "title": "Define the payload",
+        "detail": "Pass the required radius, the clearance, and the strength check conditions."
+      },
+      {
+        "title": "Return a remedy",
+        "detail": "The Structural Agent proposes keeping 10 mm thickness and adding a rib."
+      },
+      {
+        "title": "Cite the source in the warning",
+        "detail": "Show the consulted agents at the end of the warning text."
+      }
+    ]
+  }
+}

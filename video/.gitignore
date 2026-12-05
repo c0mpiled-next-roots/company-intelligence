@@ -1,0 +1,4 @@
+# Takes, TTS clips, and caption images are rebuilt by make.mjs
+work/
+# The rendered video is large; whether to commit it is decided separately
+out/
