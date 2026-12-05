@@ -58,3 +58,21 @@ export function cueTime(timeline, act, pattern, word) {
   }
   return +(at - a.start).toFixed(3);
 }
+
+/** Lower case, punctuation stripped from word edges only (so "200,000" stays whole), single spaces. */
+export const normWords = (s) =>
+  s.toLowerCase().split(/\s+/).map((w) => w.replace(/^[^\w']+|[^\w']+$/g, '')).filter(Boolean).join(' ');
+
+/**
+ * Time (s in the video) at which the narration says `phrase`, or null.
+ * Compares word by word, ignoring case and punctuation; within a caption the time is estimated by character position.
+ */
+export function narrationAt(timeline, phrase) {
+  const p = normWords(phrase);
+  for (const cue of timeline.cues) {
+    const text = normWords(cue.text);
+    const pos = text.indexOf(p);
+    if (pos >= 0) return +(cue.start + ((cue.end - cue.start) * pos) / text.length).toFixed(3);
+  }
+  return null;
+}
