@@ -125,7 +125,7 @@ test('other reasons are only recorded, and R5 -> R3 asks again', async ({ page }
 
 test('reload resumes the same scene; Shift+R resets and keeps the passphrase', async ({ page }) => {
   await page.goto(`${START}&lang=ja#live=rehearsal-token`);
-  expect(new URL(page.url()).hash).toBe('');
+  await expect.poll(() => new URL(page.url()).hash).toBe('');
   await page.getByTestId('r3-button').click();
   await page.getByTestId('reject-button').click();
 
@@ -154,7 +154,7 @@ test('reload resumes the same scene; Shift+R resets and keeps the passphrase', a
 
   // ?reset=1 is removed from the URL
   await page.goto('/?offline=1&reset=1');
-  expect(new URL(page.url()).searchParams.has('reset')).toBe(false);
+  await expect.poll(() => new URL(page.url()).searchParams.has('reset')).toBe(false);
   // Without ?lang the screen opens in English
   await expect(page.getByTestId('lang-en')).toHaveClass(/is-active/);
   expect(await page.evaluate(() => sessionStorage.getItem('senpai.liveToken'))).toBe('rehearsal-token');

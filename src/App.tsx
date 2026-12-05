@@ -6,7 +6,7 @@ import { DesignScreen } from './screens/design/DesignScreen';
 import { DemoContext, type LiveStatus } from './state/context';
 import { demoReducer, screenOf } from './state/demo';
 import { bootState, saveState } from './state/persist';
-import { getLiveToken, readUrlOptions } from './state/url';
+import { getLiveToken, type UrlOptions } from './state/url';
 import { ping } from './factory/api';
 import { runFactory } from './factory/runner';
 
@@ -29,8 +29,7 @@ function DemoNote() {
   return <div className="demo-note">※ {t('header.demoNote')}</div>;
 }
 
-export function App() {
-  const [opts] = useState(readUrlOptions);
+export function App({ opts }: { opts: UrlOptions }) {
   const [state, dispatch] = useReducer(demoReducer, undefined, () => bootState(session(), opts));
   const [token] = useState(getLiveToken);
   const [live, setLive] = useState<LiveStatus>(() => (opts.offline || !token ? 'recorded' : 'checking'));
