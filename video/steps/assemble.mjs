@@ -23,7 +23,9 @@ function buildEdl(tl) {
   const qa1 = first('qa', 'running');
   const qaFail = first('qa', 'failed');
   const fLen = len('factory');
-  const f1Out = 11.8;
+  // The QA attempt starts on screen as the narration says "Build. QA." (11.8 s into the act if that line is missing)
+  const buildCue = tl.cues.find((c) => c.act === 'factory' && /\bBuild\b/.test(c.text));
+  const f1Out = Math.min(13, Math.max(6, buildCue ? buildCue.start - act('factory').start + 0.6 : 11.8));
   const f2 = [qa1, qaFail + 0.25];
   const f2Speed = 1.5;
   const f4 = [m.approve - 0.9, m.approve + 1.4];

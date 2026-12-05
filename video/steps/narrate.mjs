@@ -8,7 +8,8 @@ import { chunk, readActs, spoken } from '../lib/script.mjs';
 import { SCRIPT_DOC, WORK, duration, ensureDir, ffmpeg, run, writeJson } from '../lib/util.mjs';
 
 const VOICE = process.env.TTS_VOICE ?? 'Samantha';
-const RATE = process.env.TTS_RATE ?? '168'; // words per minute
+// 130 words/min is a slow, unhurried read. Captions are timed to it, so a person reading slowly still fits each act
+const RATE = process.env.TTS_RATE ?? '130'; // words per minute
 if (VOICE.startsWith('-') || !/^\d+$/.test(RATE)) throw new Error('TTS_VOICE must not start with "-" and TTS_RATE must be a number');
 const LEAD = 0.3; // silence at the start of each act
 const TAIL = 0.35; // silence kept before the next act
@@ -66,6 +67,9 @@ export function narrate() {
 
   writeJson(join(WORK, 'timeline.json'), { voice: VOICE, rate: RATE, acts, cues, report });
   console.table(report);
+  for (const r of report) {
+    if (r.tempo > 1) console.warn(`  ! ${r.act}: too long to read at ${RATE} words/min; sped up ×${r.tempo}. Trim the narration in docs/video-90s.md`);
+  }
   return { acts, cues };
 }
 

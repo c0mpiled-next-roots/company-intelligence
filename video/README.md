@@ -52,9 +52,9 @@ To hear the temporary TTS voice and the placeholder sound effects in the video i
 node video/make.mjs --no-capture --voice --sfx
 ```
 
-When the narration in `docs/video-90s.md` changes, run the full build, not `--no-capture`: clicks in the app and slide beats are timed to the narration, so the takes must be recorded again. `TTS_VOICE` and `TTS_RATE` change the temporary voice (default `Samantha`, 168 wpm).
+When the narration in `docs/video-90s.md` changes, run the full build, not `--no-capture`: clicks in the app and slide beats are timed to the narration, so the takes must be recorded again. `TTS_VOICE` and `TTS_RATE` change the temporary voice (default `Samantha`, 130 words/min, a slow read). Captions are timed to that slow read, so each act fits even when spoken slowly; step 1 warns about any act that would need speeding up, which means the narration should be trimmed.
 
-> `docs/video-90s.md` のナレーションを変えたら、`--no-capture` ではなく全部を作り直す。アプリのクリックとスライドの送りはナレーションに合わせて打っているので、収録し直す必要がある。仮の声は `TTS_VOICE`・`TTS_RATE` で変えられる(既定 `Samantha`、168 語/分)。
+> `docs/video-90s.md` のナレーションを変えたら、`--no-capture` ではなく全部を作り直す。アプリのクリックとスライドの送りはナレーションに合わせて打っているので、収録し直す必要がある。仮の声は `TTS_VOICE`・`TTS_RATE` で変えられる(既定 `Samantha`、130 語/分のゆっくりした読み)。字幕はこのゆっくりした読みに合わせているので、ゆっくり喋っても各幕に収まる。速めないと入らない幕があれば工程1が警告するので、そのときは原稿を削る。
 
 ## How it works / 仕組み
 
@@ -74,7 +74,7 @@ Capture-only changes, applied in the recording browser and not to the app or dec
 
 | Item / 項目 | Now / いま | Needed / 必要なこと |
 |---|---|---|
-| Narration / ナレーション | Not in the video (silent track). Caption timing comes from a macOS `say` (Samantha) reading; the CAD act is read ×1.14 faster to fit 17 s, so a human read of that act must be brisk<br>動画には入れていない(無音)。字幕のタイミングは macOS `say` の読み上げから決めている。CAD 幕は17秒に収めるため1.14倍速なので、人が読むときも速めになる | **Record a human voice** over the video, using the captions and `senpai-90s-narration-guide.wav` as the guide, and mix it in an editor<br>**人の声を収録する**。字幕とガイド音声に合わせて読み、編集ソフトで重ねる |
+| Narration / ナレーション | Not in the video (silent track). Caption timing comes from a slow (130 words/min) macOS `say` (Samantha) reading, and every act fits at that pace<br>動画には入れていない(無音)。字幕のタイミングは macOS `say` のゆっくりした読み上げ(130 語/分)から決めており、どの幕もその速さで収まる | **Record a human voice** over the video, using the captions and `senpai-90s-narration-guide.wav` as the guide, and mix it in an editor<br>**人の声を収録する**。字幕とガイド音声に合わせて読み、編集ソフトで重ねる |
 | "DRAFT v0" mark / 透かし | Bottom left, whole video<br>全編の左下 | Remove in `steps/captions.mjs` for the final cut<br>完成版では消す |
 | Team photos / チームの顔写真 | Initials K / S / T from the deck<br>スライドのイニシャル | **Three photos** in the deck<br>スライドに**顔写真3枚**を入れる |
 | Sound effects / 効果音 | Not in the video by default. With `--sfx`: synthetic tones at the ticket (0:40), QA send-back (~0:56), new warning (~1:09); times are in `work/edl.json`. None at the title<br>既定では入れていない。`--sfx` で合成音を3箇所に入れる(時刻は `work/edl.json`)。タイトルの余韻の効果音はなし | Real sound effects<br>本物の効果音 |
