@@ -1,0 +1,38 @@
+{
+  "ja": {
+    "summary": "R5 → R3 の操作に対し、過去不具合の警告だけでなく、新法規の要件と強度の対策をあわせて示せるようにする。",
+    "brain": {
+      "select": "unr100-revision",
+      "state": "「UN-R100 改定」ノードを追加し、△R5→R3 とつなぐ。条項 5.4.3 / 5.4.3.1 / 6.2.4 と適用時期を持つ。",
+      "rationale": "R3 が必要になった根拠を Brain から辿れるようにするため。"
+    },
+    "agent": {
+      "select": "regulatory",
+      "state": "法規認証Agent を v1.0 から v1.1 に上げ、改定版の 5.4.3 と 6.2.4 を判断基準に加える。",
+      "rationale": "R の変更が法規に関わるかを判断するのは法規認証Agent の役割だから。"
+    },
+    "route": {
+      "select": "regulatory->structure",
+      "state": "法規認証 → 構造設計 の相談経路を追加し、R の変更時に法規の要件を構造設計へ渡す。",
+      "rationale": "法規の要件と、強度の対策(板厚維持・リブ追加)をあわせて提案するため。"
+    }
+  },
+  "en": {
+    "summary": "For an R5 → R3 edit, show the new regulatory requirement and a strength remedy, not only the past-defect warning.",
+    "brain": {
+      "select": "unr100-revision",
+      "state": "Add a \"UN-R100 rev.\" node linked to △R5→R3, holding clauses 5.4.3 / 5.4.3.1 / 6.2.4 and the effective date.",
+      "rationale": "So the reason R3 is now required can be traced in the Brain."
+    },
+    "agent": {
+      "select": "regulatory",
+      "state": "Upgrade the Regulatory Agent from v1.0 to v1.1 with revised clauses 5.4.3 and 6.2.4 as criteria.",
+      "rationale": "Judging whether a fillet change touches regulation is the Regulatory Agent's job."
+    },
+    "route": {
+      "select": "regulatory->structure",
+      "state": "Add a Regulatory → Structural consult route that passes the regulatory requirement on fillet edits.",
+      "rationale": "To propose the requirement together with the strength remedy (keep thickness, add a rib)."
+    }
+  }
+}

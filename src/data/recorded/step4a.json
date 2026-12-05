@@ -1,0 +1,46 @@
+{
+  "ja": {
+    "owner": "brain",
+    "target": "UN-R100 改定ノード",
+    "steps": [
+      {
+        "title": "ノードを作る",
+        "detail": "種別は文書。名前は「UN-R100 改定」、版は改定版(デモ用の想定)とする。"
+      },
+      {
+        "title": "条項を属性に持たせる",
+        "detail": "5.4.3(隙間 8 mm 以上)、5.4.3.1(R3 以下)、6.2.4(割れなしの確認)、適用時期。"
+      },
+      {
+        "title": "△R5→R3 とつなぐ",
+        "detail": "関係の種類は「根拠」。R3 が必要になった理由として辿れるようにする。"
+      },
+      {
+        "title": "不具合報告書との関係を注記する",
+        "detail": "FLG-2019-10 の割れ実績は残し、「対策が必要」と注記する。"
+      }
+    ]
+  },
+  "en": {
+    "owner": "brain",
+    "target": "UN-R100 rev. node",
+    "steps": [
+      {
+        "title": "Create the node",
+        "detail": "Kind: document. Name: \"UN-R100 rev.\", version: revised (demo assumption)."
+      },
+      {
+        "title": "Attach the clauses",
+        "detail": "5.4.3 (≥ 8 mm clearance), 5.4.3.1 (R ≤ 3), 6.2.4 (no cracking), and the effective date."
+      },
+      {
+        "title": "Link to △R5→R3",
+        "detail": "Relation type: \"basis\", so the reason R3 is required can be traced."
+      },
+      {
+        "title": "Annotate the defect report link",
+        "detail": "Keep the FLG-2019-10 crack history and mark it \"remedy required\"."
+      }
+    ]
+  }
+}
