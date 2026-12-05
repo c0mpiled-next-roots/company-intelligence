@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<!--
+  SenpAI — 90秒動画の資料パート(デモ以外)のスライド。
+  操作: → / ← ビート送り・戻し, L 言語切替(EN/JA), H HUD表示切替, F 全画面
+  収録時は H でHUDを消す。1920x1080基準で、ウィンドウサイズに合わせて拡大縮小する。
+  台本: ../video-90s.md
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SenpAI — 90s deck</title>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#121825; --fg:#eef1f6; --dim:#8792a6; --line:#263044;
+    --blue:#4a8cff; --purple:#a06cff; --teal:#2fd0c0; --amber:#ffb020;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#000;overflow:hidden}
+  body{
+    font-family:"Inter","Helvetica Neue",Arial,"Hiragino Sans","Noto Sans JP",sans-serif;
+    color:var(--fg);display:grid;place-items:center;
+  }
+  #stage{
+    width:1920px;height:1080px;background:var(--bg);overflow:hidden;
+    position:fixed;left:50%;top:50%;transform-origin:center center;
+  }
+  .slide{
+    position:absolute;inset:0;display:grid;place-items:center;
+    opacity:0;pointer-events:none;transition:opacity .45s ease;
+  }
+  .slide.on{opacity:1}
+
+  /* ---- reveal ---- */
+  [data-beat]{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+  [data-beat].in{opacity:1;transform:none}
+
+  /* ---- title / closing ---- */
+  .center{text-align:center}
+  h1{font-size:104px;letter-spacing:-.02em;font-weight:650;line-height:1.05}
+  .sub{margin-top:28px;font-size:30px;color:var(--dim);letter-spacing:.04em}
+  .wordmark{position:absolute;bottom:72px;left:0;right:0;text-align:center;
+    font-size:22px;letter-spacing:.42em;color:var(--dim);text-transform:uppercase}
+  .tagline{margin-top:36px;font-size:34px;color:var(--amber)}
+  #netbg{position:absolute;inset:0;opacity:.11}
+
+  /* ---- problem: 3 columns ---- */
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:96px;width:1600px;align-items:end}
+  .col{height:430px;display:flex;flex-direction:column;justify-content:flex-end;gap:34px}
+  .cap{font-size:30px;line-height:1.35;color:var(--fg)}
+
+  /* 100 years */
+  .stack{display:flex;align-items:flex-end;gap:5px;height:190px}
+  .stack i{flex:1;background:linear-gradient(180deg,var(--blue),#1e3a6b);border-radius:3px 3px 0 0}
+  .axis{height:1px;background:var(--line);position:relative}
+  .axis span{position:absolute;top:-4px;width:1px;height:9px;background:var(--line)}
+  .span-label{display:flex;justify-content:space-between;font-size:18px;color:var(--dim);
+    letter-spacing:.14em;margin-top:12px}
+
+  /* kaizen */
+  .kaizen{height:190px;display:grid;place-items:center}
+  .kaizen b{font-size:92px;letter-spacing:.06em;color:var(--teal);font-weight:600}
+  .kaizen .ticks{display:flex;gap:7px;margin-top:22px;justify-content:center}
+  .kaizen .ticks i{width:7px;height:7px;border-radius:50%;background:var(--teal);opacity:.45;
+    animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+
+  /* decline */
+  .people{height:190px;display:flex;align-items:flex-end}
+  .declinecurve{width:100%;height:62px}
+
+  /* ---- dots ---- */
+  .dots{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:var(--gap);width:100%}
+  #dots-a{--cols:50;--gap:4px}
+  #dots-b{--cols:100;--gap:5px}
+  .dots i{aspect-ratio:1;border-radius:50%;background:#2a3348;transition:background .5s ease,box-shadow .5s ease}
+  .dots.lit i{background:var(--amber);box-shadow:0 0 9px rgba(255,176,32,.55)}
+  .dots i.one{background:var(--amber);box-shadow:0 0 14px rgba(255,176,32,.9)}
+  .dotnote{font-size:18px;color:var(--dim);margin-top:-22px}
+
+  /* ---- loop ---- */
+  .loopwrap{width:1560px;display:flex;flex-direction:column;gap:64px;align-items:center}
+  .boundary{
+    position:relative;width:100%;border:2px dashed var(--line);border-radius:28px;padding:56px 40px 44px;
+  }
+  .boundary > .btag{
+    position:absolute;top:-16px;left:48px;background:var(--bg);padding:0 16px;
+    font-size:20px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase
+  }
+  .node text{font-size:25px;fill:var(--fg)}
+  .node .n2{font-size:19px;fill:var(--dim)}
+  .loopnote{font-size:21px;fill:var(--dim)}
+  .track{fill:none;stroke:var(--line);stroke-width:2}
+  .sig{fill:none;stroke:var(--amber);stroke-width:3.5;stroke-linecap:round;
+    stroke-dasharray:150 2400;filter:drop-shadow(0 0 7px rgba(255,176,32,.75))}
+  .running .sig{animation:run 2.6s linear infinite}
+  @keyframes run{from{stroke-dashoffset:2550}to{stroke-dashoffset:0}}
+  .punch{font-size:44px;text-align:center;line-height:1.3}
+  .punch b{color:var(--amber);font-weight:650}
+
+  /* ---- team ---- */
+  .team{display:grid;grid-template-columns:repeat(3,320px);gap:80px}
+  .person{text-align:center}
+  .avatar{width:320px;height:320px;border-radius:50%;background:var(--panel);
+    display:grid;place-items:center;font-size:84px;color:var(--line);overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .pname{margin-top:30px;font-size:38px}
+  .prole{margin-top:10px;font-size:22px;color:var(--dim);line-height:1.4}
+  .teamline{position:absolute;bottom:96px;left:0;right:0;text-align:center;
+    font-size:28px;color:var(--amber)}
+
+  /* ---- cut card ---- */
+  .cut{text-align:center;color:var(--dim)}
+  .cut .big{font-size:56px;color:var(--fg);letter-spacing:.04em}
+  .cut ol{margin:44px auto 0;text-align:left;width:620px;font-size:24px;line-height:2;
+    list-style-position:inside}
+
+  /* ---- hud ---- */
+  #hud{
+    position:fixed;left:0;right:0;bottom:0;padding:14px 22px;background:rgba(0,0,0,.78);
+    display:flex;gap:22px;align-items:baseline;font-size:14px;color:#9aa5b8;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+  }
+  #hud.off{display:none}
+  #hud .tc{color:var(--amber)}
+  #hud .nar{color:#dfe4ee;flex:1;font-family:inherit}
+  #hud .keys{color:#5d6878;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<div id="stage">
+
+  <!-- 0:00 TITLE -->
+  <section class="slide" data-slide="title">
+    <svg id="netbg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="center">
+      <h1>Own Your Intelligence</h1>
+      <p class="sub">Open-weight models &#215; Company Brain</p>
+    </div>
+    <div class="wordmark">SenpAI</div>
+  </section>
+
+  <!-- 0:04 PROBLEM -->
+  <section class="slide" data-slide="problem">
+    <div class="cols">
+      <div class="col" data-beat="1">
+        <div class="stack" id="stack"></div>
+        <div>
+          <div class="axis" id="axis"></div>
+          <div class="span-label"><span data-t="100 years|100年"></span><span data-t="today|現在"></span></div>
+        </div>
+        <p class="cap" data-t="A hundred years of design knowledge|100年分の設計の知見"></p>
+      </div>
+
+      <div class="col" data-beat="2">
+        <div class="kaizen">
+          <div style="text-align:center">
+            <b data-t="KAIZEN|KAIZEN"></b>
+            <div class="ticks"><i></i><i style="animation-delay:.3s"></i><i style="animation-delay:.6s"></i>
+              <i style="animation-delay:.9s"></i><i style="animation-delay:1.2s"></i></div>
+          </div>
+        </div>
+        <p class="cap" data-t="A culture of making it better, every day|毎日少しずつ良くする文化"></p>
+      </div>
+
+      <div class="col" data-beat="3">
+        <div class="people">
+          <div class="dots" id="dots-a"></div>
+        </div>
+        <svg class="declinecurve" viewBox="0 0 420 62" preserveAspectRatio="none">
+          <path d="M6 14 H240 C322 14 362 32 414 56" fill="none" stroke="var(--dim)"
+                stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M414 56 l-16 -10 M414 56 l-2 -18" fill="none" stroke="var(--dim)" stroke-width="2.5"/>
+        </svg>
+        <p class="cap" data-t="200,000 people — and 2026 is heading toward fewer|20万人 — そして2026年、人は減っていく"></p>
+        <p class="dotnote" data-t="1 dot &#8776; 400 people|1ドット &#8776; 400人"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 0:16 MECHANISM -->
+  <section class="slide" data-slide="loop">
+    <div class="loopwrap">
+      <div class="boundary" data-beat="1">
+        <div class="btag" data-t="Confidential — never leaves the company|社外秘 — 社外に出ない"></div>
+        <svg viewBox="0 0 1400 300" style="width:100%;height:300px">
+          <path class="track" d="M140 110 H1260 C1360 110 1360 250 1260 250 H140 C40 250 40 110 140 110 Z"/>
+          <path class="sig"   d="M140 110 H1260 C1360 110 1360 250 1260 250 H140 C40 250 40 110 140 110 Z"/>
+          <path class="track" d="M712 250 l18 -9 M712 250 l18 9"/>
+          <text class="loopnote" x="700" y="200" text-anchor="middle"
+                data-t="next time, the warning is different|次に同じ操作をすると、警告が変わっている"></text>
+          <g class="node">
+            <circle cx="140" cy="110" r="9" fill="var(--amber)"/>
+            <text x="140" y="62" text-anchor="middle" data-t="Reject|却下"></text>
+            <text x="140" y="90" text-anchor="middle" class="n2" data-t="one engineer|設計者ひとり"></text>
+          </g>
+          <g class="node">
+            <circle cx="513" cy="110" r="9" fill="var(--blue)"/>
+            <text x="513" y="62" text-anchor="middle" data-t="Ticket|チケット"></text>
+            <text x="513" y="90" text-anchor="middle" class="n2" data-t="the reason, captured|理由が残る"></text>
+          </g>
+          <g class="node">
+            <circle cx="886" cy="110" r="9" fill="var(--purple)"/>
+            <text x="886" y="62" text-anchor="middle" data-t="Software Factory|Software Factory"></text>
+            <text x="886" y="90" text-anchor="middle" class="n2" data-t="agents do the work|Agentが実装する"></text>
+          </g>
+          <g class="node">
+            <circle cx="1260" cy="110" r="9" fill="var(--teal)"/>
+            <text x="1260" y="62" text-anchor="middle" data-t="Brain + Agents|Brain + Agent"></text>
+            <text x="1260" y="90" text-anchor="middle" class="n2" data-t="updated|が更新される"></text>
+          </g>
+        </svg>
+      </div>
+
+      <div style="width:1180px" data-beat="1">
+        <div class="dots" id="dots-b"></div>
+      </div>
+
+      <p class="punch" data-beat="2"
+         data-t="Not fewer people. <b>200,000 to the power of 200,000.</b>|人を減らすのではなく、<b>20万人を20万乗に。</b>"></p>
+    </div>
+  </section>
+
+  <!-- 0:25–1:12 app -->
+  <section class="slide" data-slide="cut">
+    <div class="cut">
+      <p class="big" data-t="CUT TO THE APP|ここでアプリに切り替え"></p>
+      <ol>
+        <li data-t="0:25 Design workspace — R5 &#8594; R3, warning from the Brain, Reject, Ticket 128|0:25 設計画面 — R5→R3、Brain由来の警告、Reject、チケット#128"></li>
+        <li data-t="0:42 Software Factory — steps 1 to 9, QA sends it back, a human approves|0:42 Software Factory — 工程1〜9、QA差し戻し、人間の承認"></li>
+        <li data-t="1:01 Back in the workspace — the warning has changed|1:01 設計画面に戻る — 警告が変わっている"></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 1:12 TEAM -->
+  <section class="slide" data-slide="team">
+    <div class="team">
+      <div class="person" data-beat="1">
+        <div class="avatar">K</div>
+        <p class="pname" data-t="Kitagawa|北河"></p>
+        <p class="prole" data-t="Design, major automaker|大手自動車メーカー 設計"></p>
+      </div>
+      <div class="person" data-beat="1">
+        <div class="avatar">S</div>
+        <p class="pname" data-t="Suzuki|鈴木"></p>
+        <p class="prole" data-t="Design, major automaker|大手自動車メーカー 設計"></p>
+      </div>
+      <div class="person" data-beat="1">
+        <div class="avatar">T</div>
+        <p class="pname" data-t="Takabatake|高畠"></p>
+        <p class="prole" data-t="20 years running companies|経営20年"></p>
+      </div>
+    </div>
+    <p class="teamline" data-beat="1"
+       data-t="Not the people who build the tools. The people who needed them.|作る側ではなく、使う側にいた3人"></p>
+  </section>
+
+  <!-- 1:21 CLOSING -->
+  <section class="slide" data-slide="closing">
+    <svg class="netbg-clone" id="netbg2" style="position:absolute;inset:0;opacity:.11" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="center">
+      <h1>Own Your Intelligence</h1>
+      <p class="tagline" data-t="Confidential, and still growing.|社外秘のまま、賢くなる。"></p>
+    </div>
+    <div class="wordmark">SenpAI</div>
+  </section>
+
+</div>
+
+<div id="hud">
+  <span class="tc" id="hud-tc">0:00</span>
+  <span class="nar" id="hud-nar"></span>
+  <span class="keys">&#8592;&#8594; beat &#183; L lang &#183; H hud &#183; F full</span>
+</div>
+
+<script>
+// ---------- steps: 1 step = 1 narration beat ----------
+const STEPS = [
+  { slide:'title',   beat:0, t:'0:00',
+    en:'Own your intelligence.',
+    ja:'Own your intelligence.' },
+  { slide:'problem', beat:1, t:'0:04',
+    en:'At the automaker we came from: a hundred years of design knowledge,',
+    ja:'私たちがいた自動車メーカーには、100年分の設計の知見と、' },
+  { slide:'problem', beat:2, t:'0:09',
+    en:'and a culture of kaizen.',
+    ja:'KAIZENの文化があります。' },
+  { slide:'problem', beat:3, t:'0:12',
+    en:'200,000 people in Japan. But in 2026, the world is heading toward fewer people.',
+    ja:'国内で20万人。でも2026年、世界は人が減る方向に向かっています。' },
+  { slide:'loop',    beat:1, t:'0:16',
+    en:"Our answer isn't fewer people —",
+    ja:'私たちの答えは、人を減らすことではなく、' },
+  { slide:'loop',    beat:2, t:'0:20',
+    en:"it's 200,000, to the power of 200,000. One rejection, and the whole company learns.",
+    ja:'20万人を20万乗にすること。現場の却下が、そのまま会社の知能になる。' },
+  { slide:'cut',     beat:0, t:'0:25',
+    en:'[ app capture — 0:25 to 1:12 ]',
+    ja:'[ アプリの画面収録 — 0:25〜1:12 ]' },
+  { slide:'team',    beat:1, t:'1:12',
+    en:'There are three of us. Kitagawa and Suzuki lived in that design room. Takabatake brings twenty years of running companies.',
+    ja:'私たちは3人。北河と鈴木は、その設計現場そのものにいました。高畠は20年の経営経験。' },
+  { slide:'closing', beat:1, t:'1:21',
+    en:"One person's kaizen becomes the intelligence of 200,000. Confidential, and still growing. A company that owns its own intelligence.",
+    ja:'一人のKAIZENが、20万人の知能になる。社外秘のまま、会社が自分のintelligenceを持つ。' },
+];
+
+let i = 0, lang = 'en';
+
+// ---------- build generated bits ----------
+const stack = document.getElementById('stack');
+for (let k = 0; k < 24; k++) {
+  const b = document.createElement('i');
+  b.style.height = (18 + Math.pow(k / 23, 1.7) * 82) + '%';
+  stack.appendChild(b);
+}
+const axis = document.getElementById('axis');
+for (let k = 0; k <= 10; k++) {
+  const s = document.createElement('span');
+  s.style.left = (k * 10) + '%';
+  axis.appendChild(s);
+}
+for (const id of ['dots-a', 'dots-b']) {
+  const host = document.getElementById(id);
+  for (let k = 0; k < 500; k++) host.appendChild(document.createElement('i'));
+}
+// on the mechanism slide, one dot is the engineer who rejected
+document.getElementById('dots-b').children[212].classList.add('one');
+// faint node net behind title / closing
+for (const id of ['netbg', 'netbg2']) {
+  const svg = document.getElementById(id);
+  const pts = [], N = 34;
+  for (let k = 0; k < N; k++) pts.push([Math.random() * 1920, Math.random() * 1080]);
+  let s = '';
+  for (let a = 0; a < N; a++) for (let b = a + 1; b < N; b++) {
+    const d = Math.hypot(pts[a][0] - pts[b][0], pts[a][1] - pts[b][1]);
+    if (d < 300) s += `<line x1="${pts[a][0]}" y1="${pts[a][1]}" x2="${pts[b][0]}" y2="${pts[b][1]}" stroke="#6f87b5" stroke-width="1"/>`;
+  }
+  for (const p of pts) s += `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#9ab0dd"/>`;
+  svg.innerHTML = s;
+}
+
+// ---------- i18n ----------
+function applyLang() {
+  document.documentElement.lang = lang === 'en' ? 'en' : 'ja';
+  for (const el of document.querySelectorAll('[data-t]')) {
+    const parts = el.dataset.t.split('|');
+    el.innerHTML = lang === 'en' ? parts[0] : (parts[1] ?? parts[0]);
+  }
+}
+
+// ---------- render ----------
+function render() {
+  const step = STEPS[i];
+  for (const s of document.querySelectorAll('.slide')) {
+    const on = s.dataset.slide === step.slide;
+    s.classList.toggle('on', on);
+    for (const el of s.querySelectorAll('[data-beat]')) {
+      el.classList.toggle('in', on && Number(el.dataset.beat) <= step.beat);
+    }
+  }
+  // loop signal + 200k lighting up
+  const loop = document.querySelector('[data-slide="loop"]');
+  loop.querySelector('.boundary').classList.toggle('running', step.slide === 'loop');
+  document.getElementById('dots-b').classList.toggle('lit', step.slide === 'loop' && step.beat >= 2);
+
+  document.getElementById('hud-tc').textContent = step.t;
+  document.getElementById('hud-nar').textContent = step[lang];
+}
+
+function go(n) { i = Math.max(0, Math.min(STEPS.length - 1, i + n)); render(); }
+
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); }
+  else if (e.key === 'ArrowLeft') go(-1);
+  else if (e.key.toLowerCase() === 'l') { lang = lang === 'en' ? 'ja' : 'en'; applyLang(); render(); }
+  else if (e.key.toLowerCase() === 'h') document.getElementById('hud').classList.toggle('off');
+  else if (e.key.toLowerCase() === 'f') document.documentElement.requestFullscreen?.();
+});
+addEventListener('click', () => go(1));
+
+// ---------- fit 1920x1080 to the window ----------
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById('stage').style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize', fit);
+
+fit(); applyLang(); render();
+</script>
+</body>
+</html>
