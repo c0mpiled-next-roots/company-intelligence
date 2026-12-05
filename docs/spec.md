@@ -40,7 +40,7 @@ Moving knowledge along with people when they transfer between departments (Trans
 
 ### Open skeleton, private intelligence / 骨格は公開、中身は非公開
 
-Another next step: the skeleton can be opened while the contents stay private. Another company, such as Honda, could use the same skeleton and grow its own intelligence inside it.
+Another next step: the skeleton can be opened while the contents stay private. Another automaker could use the same skeleton and grow its own intelligence inside it.
 
 | Can be opened (skeleton) | Stays private (contents) |
 |---|---|
@@ -50,7 +50,7 @@ Another next step: the skeleton can be opened while the contents stay private. A
 
 The actual routes between departments reveal how the organization works, so only role types and schemas are opened.
 
-> もう一つの次の一手: 中身は非公開のまま、骨格は公開できる。Honda のような他社が同じ骨格を使い、その中で自社の intelligence を育てる未来。
+> もう一つの次の一手: 中身は非公開のまま、骨格は公開できる。他の自動車メーカーが同じ骨格を使い、その中で自社の intelligence を育てる未来。
 >
 > | 公開してよい骨格 | 非公開のまま持つ中身 |
 > |---|---|
