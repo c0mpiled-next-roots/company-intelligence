@@ -2,7 +2,7 @@
 
 - Target RFS: YC "Own Your Intelligence" (Jon Xu)
 - App spec: [docs/spec.md](./spec.md)
-- Flow: title → slides (problem, how it works) → demo → business (team, closing)
+- Flow: slides (problem: confidential → unused → bridge) → demo → business (team, closing). The opening (0:00–0:25) follows `slides/senpai-90s-simple.pptx`; there is no title card at the start, and the title appears once, in the closing
 - Length: 90 s (demo 47 s)
 - Recorded language: English. The Japanese version is for checking intent only
 - Slides: [slides/index.html](./slides/index.html) — every act except the demo. `→` advances a beat, `L` switches language, `H` hides the HUD
@@ -10,7 +10,7 @@
 
 > - 対象RFS: YC「Own Your Intelligence」(Jon Xu)
 > - アプリ仕様: [docs/spec.md](./spec.md)
-> - 全体の流れ: タイトル → 資料(課題・仕組み) → デモ → ビジネス(チーム・締め)
+> - 全体の流れ: 資料(課題: 社外秘 → 使われていない → 橋渡し) → デモ → ビジネス(チーム・締め)。冒頭(0:00–0:25)は `slides/senpai-90s-simple.pptx` の構成。最初のタイトルカードはなく、タイトルは締めで1回だけ出す
 > - 尺: 90秒(デモ 47秒)
 > - 収録する言語: 英語。日本語版は意図確認用
 > - スライド: [slides/index.html](./slides/index.html) — デモ以外の幕。`→`でビート送り、`L`で言語切替、`H`でHUD非表示
@@ -24,9 +24,9 @@ This is the narration that gets recorded.
 
 | Time | Act | Screen | Narration |
 |---|---|---|---|
-| 0:00–0:03 | ⓪ Title | Headline **Own Your Intelligence**<br>Small: **Open-weight models × Company Brain**<br>SenpAI logo at the bottom | Own your intelligence. |
-| 0:03–0:16 | ① Problem | Headline: "A manufacturer's most valuable knowledge is the one thing it can't let out." A dashed "confidential" box. `AI` arrows from outside reach it and vanish at the edge → inside the box, a 100-year timeline, KAIZEN and 200,000 dots light up in turn. Under the box, small: "The same wall at every manufacturer" | We're Toyota engineers. Our most valuable knowledge is the one thing we can't let out. The AI never sees it. A hundred years, kaizen, 200,000 people — all locked inside. |
-| 0:16–0:25 | ① How it works | **The same dashed box** as the Problem act. This time a loop diagram runs inside it (rejection → ticket → Factory → Brain/Agent update) → one lit dot spreads to the whole field. The box stays closed to the end | Our answer: open-weight models, running inside the company. Nothing leaves. One rejection, and the whole company learns. |
+| 0:00–0:07 | ① Problem: confidential | Headline "Our most valuable knowledge is confidential. AI can't see it." A dashed "confidential" box, still empty. `Generic AI` on the left; its line fades out before the box | We're Toyota engineers. Our most valuable knowledge is confidential — so we can't give it to AI. |
+| 0:07–0:20 | ① Problem: unused | Headline "A mountain of it — and almost none of it is used". Inside the same box: 100 years of design and failure records as rising bars, and 200,000 people as dots, only a few of them lit (knowledge actually used) | And there's a mountain of it: a hundred years of design and failure records, and the experience of 200,000 people. Most of it sits unused — in old files and in people's heads. |
+| 0:20–0:25 | ① Bridge | Headline "So we brought an open-weight model inside the wall". An "Open-weight model — runs inside the company" chip appears in the middle of the same box. Cut to the app at 0:25 | So we brought an open-weight model inside the wall. |
 | 0:25–0:42 | ② Demo・CAD | Design screen. R5→R3 → in the Brain, the `FLG-2019-10` node, the R5→R3 change node and the link between them glow; the warning card names FLG-2019-10 and ends with "— Quality Agent" → Reject → reason picker → #128 badge | R5 to R3. The AI stops him. The warning comes from the Company Brain — our own record of past failures. "This geometry cracked in 2019." But he has a reason. Reject. "The regulation changed." Ticket 128. |
 | 0:42–1:01 | ② Demo・Factory | Factory screen. Steps 1→9. Three-way fan-out, red QA send-back, approval click | Now a Software Factory we built takes over. It researches the regulation, diffs it against the old version, decides what to update, and three Agents plan in parallel. Build. QA. If it fails, send it back. Then a human approves, and it deploys. |
 | 1:01–1:12 | ② Demo・Return | Design screen. A Brain node appears → Agent v1.1 → amber route → redo the change, new warning | Back in the workspace: a new Brain node, the regulation Agent at v1.1, a new route. Try R3 again — the warning has changed. |
@@ -37,9 +37,9 @@ This is the narration that gets recorded.
 
 | 時間 | 幕 | 画面 | ナレーション |
 |---|---|---|---|
-| 0:00–0:03 | ⓪ タイトル | 大見出し **Own Your Intelligence**<br>小さく **Open-weight models × Company Brain**<br>最下部に SenpAI ロゴ | Own your intelligence. |
-| 0:03–0:16 | ① 課題 | 見出し「製造業で一番価値のある知見ほど、外に出せない。」。破線の「社外秘」の箱。外から `AI` の矢印が当たり、境界で消える → 箱の中で 100年のタイムライン・KAIZEN・20万人のドットが順に点く。箱の下に小さく「どの製造業にも、同じ壁がある」 | 私たちはトヨタのエンジニアです。一番価値のある知見ほど、社外秘で外に出せない。だからAIに載らない。100年の知見も、KAIZENも、20万人の経験も、社内に閉じたまま。 |
-| 0:16–0:25 | ① 仕組み | 課題幕と**同じ破線の箱**。今度は中にループ図(却下 → チケット → Factory → Brain/Agent更新)が回る → 1つ光ったドットから全体が光る。箱は最後まで閉じたまま | 答えは、open-weightのモデルを社内に置くこと。知見は外に出ないまま、一人の却下が、会社の知能になる。 |
+| 0:00–0:07 | ① 課題: 社外秘 | 見出し「一番価値のある知見ほど社外秘。AIには見えない。」。破線の「社外秘」の箱(中はまだ空)。左の `Generic AI` から伸びる線は、箱の手前で消える | 私たちはトヨタのエンジニアです。社内限の情報は、AIに読ませられません。 |
+| 0:07–0:20 | ① 課題: 使われていない | 見出し「山ほどあるのに、ほとんど使われていない」。同じ箱の中に、100年分の設計と不具合の記録(伸びる棒)と、20万人(ドット。点いているのはわずか=実際に使われている知見) | でも中には山ほどある。100年分の設計と不具合の記録、20万人の経験。そのほとんどが、使われないまま眠っています。 |
+| 0:20–0:25 | ① 橋渡し | 見出し「だから、open-weightのモデルを壁の内側に置いた」。同じ箱の中央に「Open-weightモデル — 社内で動く」が入る。0:25 でアプリにカット | だから、open-weightのモデルを社内に置きました。 |
 | 0:25–0:42 | ② デモ・CAD | 設計画面。R5→R3 → Brain の `FLG-2019-10` ノード、R5→R3 の変更ノード、その間の線が光る。警告カードは FLG-2019-10 に触れ、末尾に「— 品質保証Agent」 → Reject → 理由選択 → #128バッジ | R5をR3へ。AIが止めます。根拠はCompany Brain、自社の過去の不具合記録です。「この形状は2019年に割れている」。でも設計者には理由がある。Reject。「法規が変わった」。チケット#128。 |
 | 0:42–1:01 | ② デモ・Factory | Factory画面。工程1→9。3並列のfan-out、QA差し戻しの赤、承認クリック | ここからは、私たちが組んだSoftware Factoryが動きます。法規を調べ、旧版との差分を取り、何を更新するか決め、3つのAgentが並列で計画する。実装、QA、落ちたら差し戻す。最後は人間の承認でDeploy。 |
 | 1:01–1:12 | ② デモ・戻り | 設計画面。Brainノード出現 → Agent v1.1 → アンバー経路 → 再操作で新しい警告 | 戻ると、Brainのノードが増え、法規認証Agentはv1.1、新しい経路ができている。もう一度R3にすると、警告が変わっています。 |
@@ -158,6 +158,8 @@ The population-decline point was dropped. Next to the confidentiality point it m
 
 ## Open items / 未確定事項
 
+- **The new opening runs fast for a slow read**: 0:00–0:25 is 59 spoken words (about 141 words/min). At 130 words/min it runs about 2 s over, mostly in the unused act. If it runs long, drop `— in old files and in people's heads`
 - **Source for "200,000 people"**: the figure is public. Add the source (which report, which scope) before the video is submitted
 
+> - **新しい冒頭はゆっくり読むと速い**: 0:00–0:25 は読み上げで59語(約141語/分)。130語/分だと約2秒あふれる(主に「使われていない」の幕)。あふれたら `— in old files and in people's heads` を落とす
 > - **「20万人」の出典**: 公開情報の数字。提出までに出典(どの資料の、どの範囲の数字か)を書き足す
