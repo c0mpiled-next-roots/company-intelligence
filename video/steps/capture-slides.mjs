@@ -2,11 +2,12 @@
 // 工程2: スライドの幕を録画する(タイトル〜仕組み、チーム〜締め)。
 // The deck's own step list (STEPS in docs/slides/index.html) says which narration each → press belongs to.
 // Each step advances when the narration (work/timeline.json) reaches the first words of that step.
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { narrationAt, normWords, openRecorder } from '../lib/recorder.mjs';
-import { SLIDES_HTML, WORK, readJson } from '../lib/util.mjs';
+import { SLIDES_HTML, VIDEO_DIR, WORK, readJson } from '../lib/util.mjs';
 
 // Capture-only: lift the bottom wordmark and team line above the caption band, and hide the deck's
 // disclaimer (assemble.mjs draws the same text over the whole video, app scenes included). The deck itself is unchanged.
@@ -24,10 +25,38 @@ function stepTime(tl, en) {
   return null;
 }
 
+/**
+ * Team headshots from video/private/team-<family name>.jpg (git-ignored; made by prepare-team-photos.sh there).
+ * Each one replaces the initial in the avatar of the person whose name contains that family name.
+ * Missing files leave the deck's initials as they are.
+ */
+function teamPhotos() {
+  const dir = join(VIDEO_DIR, 'private');
+  if (!existsSync(dir)) return {};
+  const out = {};
+  for (const f of readdirSync(dir)) {
+    const m = f.match(/^team-([a-z]+)\.jpe?g$/);
+    if (m) out[m[1]] = `data:image/jpeg;base64,${readFileSync(join(dir, f)).toString('base64')}`;
+  }
+  return out;
+}
+
 async function openDeck(name) {
   const rec = await openRecorder(name);
   await rec.page.goto(pathToFileURL(SLIDES_HTML).href);
   await rec.page.addStyleTag({ content: CAPTURE_CSS });
+  const placed = await rec.page.evaluate((photos) => {
+    const done = [];
+    for (const person of document.querySelectorAll('.person')) {
+      const name = person.querySelector('.pname')?.textContent.toLowerCase() ?? '';
+      const key = Object.keys(photos).find((k) => name.includes(k));
+      if (!key) continue;
+      person.querySelector('.avatar').innerHTML = `<img src="${photos[key]}" alt="">`;
+      done.push(key);
+    }
+    return done;
+  }, teamPhotos());
+  if (placed.length) console.log(`  [${name}] team photos: ${placed.join(', ')}`);
   await rec.page.keyboard.press('h'); // hide the HUD
   return rec;
 }

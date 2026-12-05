@@ -2,3 +2,5 @@
 work/
 # The rendered video is large; whether to commit it is decided separately
 out/
+# Team photos: used only while capturing, never committed
+private/
