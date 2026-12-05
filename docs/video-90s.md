@@ -7,6 +7,7 @@
 尺: 90秒(デモ 48秒)
 収録する言語: 英語([English narration](#english-narration))。日本語版は意図確認用
 スライド: [slides/index.html](./slides/index.html) — デモ以外の幕。`→`でビート送り、`L`で言語切替、`H`でHUD非表示
+編集用: [slides/senpai-90s.pptx](./slides/senpai-90s.pptx) — 同じ5枚をPowerPoint/Canvaで差し替え可能な形に。各ページのノートに時間・英日ナレーション・編集メモ。ただし仕組み幕(0:16–0:25)だけは、ループを回る信号とドットの一斉点灯がPowerPointで再現できないため、HTML版を画面収録して差し込む
 
 ## 構成と原稿(日本語)
 
