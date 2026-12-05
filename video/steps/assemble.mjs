@@ -53,7 +53,38 @@ function buildEdl(tl) {
   return { edl, sfx };
 }
 
-export async function assemble() {
+const TONE = {
+  ding: 'sin(2*PI*1318*t)*exp(-9*t)*0.22+sin(2*PI*1760*t)*exp(-12*t)*0.12',
+  buzz: '(sin(2*PI*196*t)+0.5*sin(2*PI*392*t))*exp(-6*t)*0.22',
+};
+
+/** Writes a `total`-second stereo track with the TTS clips and/or the sound effects; silence if neither. */
+function mixAudio(tl, sfx, total, { voice, sfx: withSfx }, file) {
+  const aIn = [];
+  const aF = [];
+  const labels = [];
+  if (voice) {
+    tl.cues.forEach((c, i) => {
+      aIn.push('-i', c.file);
+      aF.push(`[${i}:a]adelay=${Math.round(c.start * 1000)}:all=1[n${i}]`);
+      labels.push(`[n${i}]`);
+    });
+  }
+  if (withSfx) {
+    sfx.forEach((s, j) => {
+      aF.push(`aevalsrc='${TONE[s.kind]}':s=48000:d=0.6,adelay=${Math.round(s.at * 1000)}:all=1[x${j}]`);
+      labels.push(`[x${j}]`);
+    });
+  }
+  if (labels.length === 0) aF.push(`anullsrc=r=48000:cl=stereo,atrim=0:${total}[a]`);
+  else aF.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0:duration=longest,apad=whole_dur=${total}[a]`);
+  ffmpeg([...aIn, '-filter_complex', aF.join(';'), '-map', '[a]', '-t', String(total), '-ar', '48000', '-ac', '2', file]);
+}
+
+/**
+ * @param {{voice?: boolean, sfx?: boolean}} opts  voice: mix the temporary TTS into the video; sfx: add the placeholder tones
+ */
+export async function assemble(opts = {}) {
   const tl = readJson(join(WORK, 'timeline.json'));
   const { edl, sfx } = buildEdl(tl);
   let t = 0;
@@ -66,7 +97,7 @@ export async function assemble() {
   console.table(edl.map(({ src, from, to, speed, out, start, badge }) => ({ src, from, to, speed, out, start, badge })));
 
   const badges = [...new Set(edl.map((s) => s.badge).filter(Boolean))];
-  const cap = await renderCaptions(badges);
+  const cap = await renderCaptions(badges, opts.voice ? 'DRAFT v0 · temporary TTS voice' : 'DRAFT v0');
 
   // ---- caption track: a PNG slideshow with alpha (each caption holds until the next one in its act) ----
   const cues = cap.cues;
@@ -86,21 +117,13 @@ export async function assemble() {
   const capTrack = join(WORK, 'captions', 'track.mov');
   ffmpeg(['-f', 'concat', '-safe', '0', '-i', listFile, '-vf', `fps=${FPS},format=argb`, '-c:v', 'qtrle', '-t', String(total), capTrack]);
 
-  // ---- narration + sound effects ----
+  // ---- audio ----
+  // By default the video is silent: the narration will be recorded by a person and added later.
+  // The TTS clips only set the caption timing; they are also saved as a separate pacing guide.
+  ensureDir(OUT);
   const audio = join(WORK, 'audio.wav');
-  const tone = { ding: 'sin(2*PI*1318*t)*exp(-9*t)*0.22+sin(2*PI*1760*t)*exp(-12*t)*0.12', buzz: '(sin(2*PI*196*t)+0.5*sin(2*PI*392*t))*exp(-6*t)*0.22' };
-  const aIn = [];
-  const aF = [];
-  tl.cues.forEach((c, i) => {
-    aIn.push('-i', c.file);
-    aF.push(`[${i}:a]adelay=${Math.round(c.start * 1000)}:all=1[n${i}]`);
-  });
-  sfx.forEach((s, j) => {
-    aF.push(`aevalsrc='${tone[s.kind]}':s=48000:d=0.6,adelay=${Math.round(s.at * 1000)}:all=1[x${j}]`);
-  });
-  const labels = [...tl.cues.map((_, i) => `[n${i}]`), ...sfx.map((_, j) => `[x${j}]`)].join('');
-  aF.push(`${labels}amix=inputs=${tl.cues.length + sfx.length}:normalize=0:duration=longest,apad=whole_dur=${total}[a]`);
-  ffmpeg([...aIn, '-filter_complex', aF.join(';'), '-map', '[a]', '-t', String(total), '-ar', '48000', '-ac', '2', audio]);
+  mixAudio(tl, sfx, total, { voice: opts.voice, sfx: opts.sfx }, audio);
+  mixAudio(tl, sfx, total, { voice: true, sfx: false }, join(OUT, 'senpai-90s-narration-guide.wav'));
 
   // ---- picture ----
   const srcs = ['slides-a', 'app', 'slides-b'];
@@ -128,7 +151,6 @@ export async function assemble() {
   });
   vF.push(`[${last}]format=yuv420p[v]`);
 
-  ensureDir(OUT);
   const out = join(OUT, 'senpai-90s-draft.mp4');
   ffmpeg([
     ...vIn, '-i', audio, '-i', cap.srt,
@@ -142,4 +164,6 @@ export async function assemble() {
   return out;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await assemble();
+if (import.meta.url === `file://${process.argv[1]}`) {
+  await assemble({ voice: process.argv.includes('--voice'), sfx: process.argv.includes('--sfx') });
+}

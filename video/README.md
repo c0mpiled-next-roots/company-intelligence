@@ -10,9 +10,9 @@ Builds the submission video from three sources, with no manual screen recording:
 | `docs/slides/index.html` | Title, problem, how it works, team, closing / タイトル・課題・仕組み・チーム・締め |
 | The app (`?offline=1`) driven by Playwright / Playwright で操作するアプリ本体 | CAD, Software Factory, return / CAD・Factory・戻り |
 
-The output is `video/out/senpai-90s-draft.mp4` (1920×1080, 30 fps, 90 s) with burned-in English captions, a soft English subtitle track, and `video/out/senpai-90s-draft.en.srt`. `video/out/` and `video/work/` are not committed.
+The output is `video/out/senpai-90s-draft.mp4` (1920×1080, 30 fps, 90 s) with burned-in English captions, a soft English subtitle track, and `video/out/senpai-90s-draft.en.srt`. **The video has no voice**: its audio track is silent, so a team member can record the narration over it. A TTS reading of the narration, timed to the captions, is saved next to it as `video/out/senpai-90s-narration-guide.wav` to practice the pacing. `video/out/` and `video/work/` are not committed.
 
-> 出力は `video/out/senpai-90s-draft.mp4`(1920×1080・30fps・90秒)。英語字幕の焼き込み、切り替え可能な英語字幕トラック、`.srt` 付き。`video/out/` と `video/work/` はコミットしない。
+> 出力は `video/out/senpai-90s-draft.mp4`(1920×1080・30fps・90秒)。英語字幕の焼き込み、切り替え可能な英語字幕トラック、`.srt` 付き。**動画に声は入れていない**(音声トラックは無音)。ナレーションはチームの誰かが動画に合わせて収録する。字幕と同じタイミングで読み上げた音声を、間合いの練習用に `video/out/senpai-90s-narration-guide.wav` として別に出す。`video/out/` と `video/work/` はコミットしない。
 
 ## Rebuild / 作り直し
 
@@ -44,6 +44,14 @@ Capture the app from production instead of a local build:
 node video/make.mjs --url=https://company-intelligence-sigma.vercel.app
 ```
 
+To hear the temporary TTS voice and the placeholder sound effects in the video itself (for a quick review), add `--voice` and `--sfx`.
+
+> 確認用に、仮の読み上げと仮の効果音を動画に入れたいときは `--voice`・`--sfx` を付ける。
+
+```bash
+node video/make.mjs --no-capture --voice --sfx
+```
+
 When the narration in `docs/video-90s.md` changes, run the full build, not `--no-capture`: clicks in the app and slide beats are timed to the narration, so the takes must be recorded again. `TTS_VOICE` and `TTS_RATE` change the temporary voice (default `Samantha`, 168 wpm).
 
 > `docs/video-90s.md` のナレーションを変えたら、`--no-capture` ではなく全部を作り直す。アプリのクリックとスライドの送りはナレーションに合わせて打っているので、収録し直す必要がある。仮の声は `TTS_VOICE`・`TTS_RATE` で変えられる(既定 `Samantha`、168 語/分)。
@@ -66,10 +74,10 @@ Capture-only changes, applied in the recording browser and not to the app or dec
 
 | Item / 項目 | Now / いま | Needed / 必要なこと |
 |---|---|---|
-| Narration / ナレーション | macOS `say` (Samantha). The CAD act is read ×1.14 faster to fit 17 s<br>macOS の `say`。CAD 幕は17秒に収めるため1.14倍速 | **Record a human voice.** Replace the clips in `work/narration/` with recorded ones per caption, or swap `narrate.mjs` for a step that reads one recorded file per act<br>**人の声を収録する** |
-| "DRAFT v0 · temporary TTS voice" mark / 透かし | Bottom right, whole video<br>全編の右下 | Remove in `steps/captions.mjs` once the voice is real<br>本番の声に差し替えたら消す |
+| Narration / ナレーション | Not in the video (silent track). Caption timing comes from a macOS `say` (Samantha) reading; the CAD act is read ×1.14 faster to fit 17 s, so a human read of that act must be brisk<br>動画には入れていない(無音)。字幕のタイミングは macOS `say` の読み上げから決めている。CAD 幕は17秒に収めるため1.14倍速なので、人が読むときも速めになる | **Record a human voice** over the video, using the captions and `senpai-90s-narration-guide.wav` as the guide, and mix it in an editor<br>**人の声を収録する**。字幕とガイド音声に合わせて読み、編集ソフトで重ねる |
+| "DRAFT v0" mark / 透かし | Bottom right, whole video<br>全編の右下 | Remove in `steps/captions.mjs` for the final cut<br>完成版では消す |
 | Team photos / チームの顔写真 | Initials K / S / T from the deck<br>スライドのイニシャル | **Three photos**, and confirm the romanized names<br>**顔写真3枚**と、名前のローマ字表記の確認 |
-| Sound effects / 効果音 | Synthetic tones at the ticket (0:40), QA send-back (~0:56), new warning (~1:09). None at the title<br>合成音を3箇所。タイトルの余韻の効果音はなし | Real sound effects<br>本物の効果音 |
+| Sound effects / 効果音 | Not in the video by default. With `--sfx`: synthetic tones at the ticket (0:40), QA send-back (~0:56), new warning (~1:09); times are in `work/edl.json`. None at the title<br>既定では入れていない。`--sfx` で合成音を3箇所に入れる(時刻は `work/edl.json`)。タイトルの余韻の効果音はなし | Real sound effects<br>本物の効果音 |
 | Factory steps 1–4 / Factory の工程1〜4 | `?offline=1`, so the header says RECORDED and each step REC<br>録画済み出力のため RECORDED / REC 表示 | For LIVE, set `OPENAI_API_KEY` and `DEMO_LIVE_TOKEN` on Vercel and capture with `#live=` (not built in yet). Output then differs per take<br>LIVE で撮るなら Vercel に環境変数を入れて `#live=` で収録(未対応)。毎回出力が変わる |
 
 ## Where the draft differs from the script / 台本と違う点

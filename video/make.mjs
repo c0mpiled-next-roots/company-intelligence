@@ -4,6 +4,11 @@
 //   node video/make.mjs                 everything: narration → capture → captions → assemble
 //   node video/make.mjs --no-capture    reuse the takes in video/work/capture (re-edit only)
 //   node video/make.mjs --url=https://company-intelligence-sigma.vercel.app   capture the app from there
+//   --voice / --sfx                     mix the temporary TTS voice / placeholder tones into the video
+//
+// By default the video has captions but a silent audio track: the narration is recorded by a person later.
+// The TTS still runs, because its clip lengths set the caption timing; it is also saved as
+// video/out/senpai-90s-narration-guide.wav for pacing.
 //
 // Without --url it builds the app and serves it locally with `vite preview` on port 4318.
 import { spawn } from 'node:child_process';
@@ -45,4 +50,4 @@ if (!args['no-capture']) {
 }
 
 console.log('4/4 captions and assembly');
-await assemble();
+await assemble({ voice: Boolean(args.voice), sfx: Boolean(args.sfx) });

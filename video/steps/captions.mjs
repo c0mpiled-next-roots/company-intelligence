@@ -9,7 +9,7 @@ import { CAPTION_BAND, OUT, W, WORK, ensureDir, readJson } from '../lib/util.mjs
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-const strip = ({ caption = '', badge = '', draft = true }) => `<!doctype html><html><head><meta charset="utf-8"><style>
+const strip = ({ caption = '', badge = '', draft = '' }) => `<!doctype html><html><head><meta charset="utf-8"><style>
   html,body{margin:0;background:transparent;width:${W}px;height:${CAPTION_BAND}px;overflow:hidden}
   body{font-family:"Inter","Helvetica Neue",Arial,sans-serif;position:relative}
   .cap{position:absolute;left:330px;right:330px;top:0;bottom:0;display:grid;place-items:center;text-align:center;
@@ -22,7 +22,7 @@ const strip = ({ caption = '', badge = '', draft = true }) => `<!doctype html><h
 </style></head><body>
   ${caption ? `<div class="cap"><span>${esc(caption)}</span></div>` : ''}
   ${badge ? `<div class="badge">${esc(badge)}</div>` : ''}
-  ${draft ? '<div class="draft">DRAFT v0 · temporary TTS voice</div>' : ''}
+  ${draft ? `<div class="draft">${esc(draft)}</div>` : ''}
 </body></html>`;
 
 const srtTime = (t) => {
@@ -31,8 +31,11 @@ const srtTime = (t) => {
   return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)},${p(ms % 1000, 3)}`;
 };
 
-/** Renders one PNG strip per caption, a blank strip, and the fast-forward badges. */
-export async function renderCaptions(badges = []) {
+/**
+ * Renders one PNG strip per caption, a blank strip, and the fast-forward badges.
+ * `mark` is the small draft label in the bottom right of every caption strip.
+ */
+export async function renderCaptions(badges = [], mark = 'DRAFT v0') {
   const tl = readJson(join(WORK, 'timeline.json'));
   const dir = ensureDir(join(WORK, 'captions'));
   const browser = await chromium.launch();
@@ -43,11 +46,11 @@ export async function renderCaptions(badges = []) {
     return join(dir, file);
   };
 
-  const blank = await shot(strip({}), 'blank.png');
+  const blank = await shot(strip({ draft: mark }), 'blank.png');
   const cues = [];
-  for (const [i, c] of tl.cues.entries()) cues.push({ ...c, png: await shot(strip({ caption: c.text }), `cue-${String(i).padStart(2, '0')}.png`) });
+  for (const [i, c] of tl.cues.entries()) cues.push({ ...c, png: await shot(strip({ caption: c.text, draft: mark }), `cue-${String(i).padStart(2, '0')}.png`) });
   const badgePngs = {};
-  for (const b of badges) badgePngs[b] = await shot(strip({ badge: b, draft: false }), `badge-${b.replace(/\W+/g, '_')}.png`);
+  for (const b of badges) badgePngs[b] = await shot(strip({ badge: b }), `badge-${b.replace(/\W+/g, '_')}.png`);
   await browser.close();
 
   ensureDir(OUT);
