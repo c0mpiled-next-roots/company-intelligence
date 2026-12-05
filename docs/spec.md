@@ -38,6 +38,28 @@ Moving knowledge along with people when they transfer between departments (Trans
 >
 > 人の異動に合わせて知識が移る仕組み(Transfer)は、このデモでは作らない。発表で「次の一手」として触れる。
 
+### Open skeleton, private intelligence / 骨格は公開、中身は非公開
+
+Another next step: the skeleton can be opened while the contents stay private. Another company, such as Honda, could use the same skeleton and grow its own intelligence inside it.
+
+| Can be opened (skeleton) | Stays private (contents) |
+|---|---|
+| Department islands and Agent role types | Brain contents (e.g. defect records like FLG-2019-10) |
+| Factory steps and the ticket format | Each Agent's model and its updates (what is inside v1.1) |
+| Update candidates and schemas (brain_node / agent_version / agent_link) | Which Reject became which knowledge, and the weights of actual routes between departments |
+
+The actual routes between departments reveal how the organization works, so only role types and schemas are opened.
+
+> もう一つの次の一手: 中身は非公開のまま、骨格は公開できる。Honda のような他社が同じ骨格を使い、その中で自社の intelligence を育てる未来。
+>
+> | 公開してよい骨格 | 非公開のまま持つ中身 |
+> |---|---|
+> | 部門の島と、Agent の役割の型 | Brain の中身(FLG-2019-10 のような不具合記録) |
+> | Factory の工程と、チケットの形式 | 各 Agent のモデルと、その更新(v1.1 の中身) |
+> | 更新先の候補とスキーマ(brain_node / agent_version / agent_link) | どの Reject がどの知識になったか、部門間の実際の経路の重み |
+>
+> 部門間の実際の経路は組織の内情そのものなので、公開するのは役割の型とスキーマまでにする。
+
 ## Screen layout / 画面構成
 
 Switch between two screens within one app (one URL).
