@@ -25,10 +25,12 @@ function buildEdl(tl) {
   const fLen = len('factory');
   // The QA attempt starts on screen as the narration says "Build. QA." (11.8 s into the act if that line is missing)
   const buildCue = tl.cues.find((c) => c.act === 'factory' && /\bBuild\b/.test(c.text));
-  const f1Out = Math.min(13, Math.max(6, buildCue ? buildCue.start - act('factory').start + 0.6 : 11.8));
   const f2 = [qa1, qaFail + 0.25];
   const f2Speed = 1.5;
   const f4 = [m.approve - 0.9, m.approve + 1.4];
+  // ...but always leave at least 1.5 s for the fast-forwarded second build / QA / Before-After
+  const f1Max = fLen - (f2[1] - f2[0]) / f2Speed - (f4[1] - f4[0]) - 1.5;
+  const f1Out = Math.min(f1Max, 13, Math.max(6, buildCue ? buildCue.start - act('factory').start + 0.6 : 11.8));
   const f3 = [f2[1], f4[0]];
   const f3Out = fLen - f1Out - (f2[1] - f2[0]) / f2Speed - (f4[1] - f4[0]);
   if (f3Out < 0.5) throw new Error(`Factory act does not fit: ${f3Out.toFixed(2)} s left for the fast-forward`);
