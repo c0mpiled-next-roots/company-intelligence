@@ -8,8 +8,9 @@ import { chromium } from 'playwright';
 import { narrationAt, normWords, openRecorder } from '../lib/recorder.mjs';
 import { SLIDES_HTML, WORK, readJson } from '../lib/util.mjs';
 
-// Capture-only: lift the bottom wordmark and team line above the caption band. The deck itself is unchanged.
-const CAPTURE_CSS = `.wordmark{bottom:170px!important}.teamline{bottom:190px!important}`;
+// Capture-only: lift the bottom wordmark and team line above the caption band, and hide the deck's
+// disclaimer (assemble.mjs draws the same text over the whole video, app scenes included). The deck itself is unchanged.
+const CAPTURE_CSS = `.wordmark{bottom:170px!important}.teamline{bottom:190px!important}.disclaimer{display:none!important}`;
 const FADE_LEAD = 0.2; // press slightly early: slides fade in over 0.45 s
 
 const toSec = (t) => t.split(':').reduce((m, s) => m * 60 + Number(s), 0);

@@ -134,6 +134,11 @@ export async function assemble(opts = {}) {
     vIn.push('-loop', '1', '-i', cap.badgePngs[b]);
     badgeIdx[b] = 4 + k;
   });
+  let discIdx = -1;
+  if (cap.disclaimer) {
+    vIn.push('-loop', '1', '-i', cap.disclaimer);
+    discIdx = 4 + badges.length;
+  }
   const vF = [];
   const uses = srcs.map((s) => edl.filter((e) => e.src === s).length);
   srcs.forEach((s, k) => vF.push(`[${k}:v]split=${uses[k]}${Array.from({ length: uses[k] }, (_, j) => `[${s}${j}]`).join('')}`));
@@ -145,6 +150,11 @@ export async function assemble(opts = {}) {
   vF.push(`${edl.map((_, i) => `[s${i}]`).join('')}concat=n=${edl.length}:v=1:a=0[base]`);
   vF.push(`[base][3:v]overlay=0:${H - CAPTION_BAND}:format=auto:shortest=1[v0]`);
   let last = 'v0';
+  if (cap.disclaimer) {
+    // Disclaimer from the first mention of the company (the Problem act) to the end
+    vF.push(`[${last}][${discIdx}:v]overlay=0:${H - CAPTION_BAND}:enable='gte(t,${tl.acts.find((x) => x.key === 'problem').start})'[d0]`);
+    last = 'd0';
+  }
   edl.filter((e) => e.badge).forEach((e, k) => {
     vF.push(`[${last}][${badgeIdx[e.badge]}:v]overlay=0:${H - CAPTION_BAND}:enable='between(t,${e.start},${r3(e.start + e.out)})'[b${k}]`);
     last = `b${k}`;
