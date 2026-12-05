@@ -6,6 +6,7 @@
 全体の流れ: タイトル → 資料(課題・仕組み) → デモ → ビジネス(チーム・締め)
 尺: 90秒(デモ 48秒)
 収録する言語: 英語([English narration](#english-narration))。日本語版は意図確認用
+スライド: [slides/index.html](./slides/index.html) — デモ以外の幕。`→`でビート送り、`L`で言語切替、`H`でHUD非表示
 
 ## 構成と原稿(日本語)
 
