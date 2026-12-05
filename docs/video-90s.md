@@ -25,12 +25,12 @@ This is the narration that gets recorded.
 | Time | Act | Screen | Narration |
 |---|---|---|---|
 | 0:00–0:03 | ⓪ Title | Headline **Own Your Intelligence**<br>Small: **Open-weight models × Company Brain**<br>SenpAI logo at the bottom | Own your intelligence. |
-| 0:03–0:16 | ① Problem | A dashed "confidential" box. `AI` arrows from outside reach it and vanish at the edge → inside the box, a 100-year timeline, KAIZEN and 200,000 dots light up in turn. Under the box, small: "Toyota Motor Corporation" as text (no logo) | We're Toyota engineers. Our most valuable knowledge is the one thing we can't let out. The AI never sees it. A hundred years, kaizen, 200,000 people — all locked inside. |
+| 0:03–0:16 | ① Problem | Headline: "A manufacturer's most valuable knowledge is the one thing it can't let out." A dashed "confidential" box. `AI` arrows from outside reach it and vanish at the edge → inside the box, a 100-year timeline, KAIZEN and 200,000 dots light up in turn. Under the box, small: "The same wall at every manufacturer" | We're Toyota engineers. Our most valuable knowledge is the one thing we can't let out. The AI never sees it. A hundred years, kaizen, 200,000 people — all locked inside. |
 | 0:16–0:25 | ① How it works | **The same dashed box** as the Problem act. This time a loop diagram runs inside it (rejection → ticket → Factory → Brain/Agent update) → one lit dot spreads to the whole field. The box stays closed to the end | Our answer: open-weight models, running inside the company. Nothing leaves. One rejection, and the whole company learns. |
 | 0:25–0:42 | ② Demo・CAD | Design screen. R5→R3 → in the Brain, the `FLG-2019-10` node, the R5→R3 change node and the link between them glow; the warning card names FLG-2019-10 and ends with "— Quality Agent" → Reject → reason picker → #128 badge | R5 to R3. The AI stops him. The warning comes from the Company Brain — our own record of past failures. "This geometry cracked in 2019." But he has a reason. Reject. "The regulation changed." Ticket 128. |
 | 0:42–1:01 | ② Demo・Factory | Factory screen. Steps 1→9. Three-way fan-out, red QA send-back, approval click | Now a Software Factory we built takes over. It researches the regulation, diffs it against the old version, decides what to update, and three Agents plan in parallel. Build. QA. If it fails, send it back. Then a human approves, and it deploys. |
 | 1:01–1:12 | ② Demo・Return | Design screen. A Brain node appears → Agent v1.1 → amber route → redo the change, new warning | Back in the workspace: a new Brain node, the regulation Agent at v1.1, a new route. Try R3 again — the warning has changed. |
-| 1:12–1:20 | ③ Team | Three headshots with full names: **Masahiro Kitagawa**, **Takuya Suzuki**, **Yuji Takabatake**. Roles as text only (Kitagawa, Suzuki: "Design, Toyota Motor Corporation" / Takabatake: "20 years running companies"). No logos | There are three of us. Kitagawa and Suzuki work in that design room. Takabatake brings twenty years of running companies. |
+| 1:12–1:20 | ③ Team | Three headshots with full names: **Masahiro Kitagawa**, **Takuya Suzuki**, **Yuji Takabatake**. Roles as text only (Kitagawa, Suzuki: "Design, major automaker" / Takabatake: "20 years running companies"). No logos | There are three of us. Kitagawa and Suzuki work in that design room. Takabatake brings twenty years of running companies. |
 | 1:20–1:30 | ③ Closing | The dashed box appears once more, and the Brain/Agents inside it grow → **Own Your Intelligence** again | One rejection becomes the intelligence of 200,000 — 200,000, to the power of 200,000. And none of it ever leaves. |
 
 ### Japanese version (for checking intent) / 日本語版(意図確認用)
@@ -38,12 +38,12 @@ This is the narration that gets recorded.
 | 時間 | 幕 | 画面 | ナレーション |
 |---|---|---|---|
 | 0:00–0:03 | ⓪ タイトル | 大見出し **Own Your Intelligence**<br>小さく **Open-weight models × Company Brain**<br>最下部に SenpAI ロゴ | Own your intelligence. |
-| 0:03–0:16 | ① 課題 | 破線の「社外秘」の箱。外から `AI` の矢印が当たり、境界で消える → 箱の中で 100年のタイムライン・KAIZEN・20万人のドットが順に点く。箱の下に小さく「Toyota Motor Corporation」の文字(ロゴなし) | 私たちはトヨタのエンジニアです。一番価値のある知見ほど、社外秘で外に出せない。だからAIに載らない。100年の知見も、KAIZENも、20万人の経験も、社内に閉じたまま。 |
+| 0:03–0:16 | ① 課題 | 見出し「製造業で一番価値のある知見ほど、外に出せない。」。破線の「社外秘」の箱。外から `AI` の矢印が当たり、境界で消える → 箱の中で 100年のタイムライン・KAIZEN・20万人のドットが順に点く。箱の下に小さく「どの製造業にも、同じ壁がある」 | 私たちはトヨタのエンジニアです。一番価値のある知見ほど、社外秘で外に出せない。だからAIに載らない。100年の知見も、KAIZENも、20万人の経験も、社内に閉じたまま。 |
 | 0:16–0:25 | ① 仕組み | 課題幕と**同じ破線の箱**。今度は中にループ図(却下 → チケット → Factory → Brain/Agent更新)が回る → 1つ光ったドットから全体が光る。箱は最後まで閉じたまま | 答えは、open-weightのモデルを社内に置くこと。知見は外に出ないまま、一人の却下が、会社の知能になる。 |
 | 0:25–0:42 | ② デモ・CAD | 設計画面。R5→R3 → Brain の `FLG-2019-10` ノード、R5→R3 の変更ノード、その間の線が光る。警告カードは FLG-2019-10 に触れ、末尾に「— 品質保証Agent」 → Reject → 理由選択 → #128バッジ | R5をR3へ。AIが止めます。根拠はCompany Brain、自社の過去の不具合記録です。「この形状は2019年に割れている」。でも設計者には理由がある。Reject。「法規が変わった」。チケット#128。 |
 | 0:42–1:01 | ② デモ・Factory | Factory画面。工程1→9。3並列のfan-out、QA差し戻しの赤、承認クリック | ここからは、私たちが組んだSoftware Factoryが動きます。法規を調べ、旧版との差分を取り、何を更新するか決め、3つのAgentが並列で計画する。実装、QA、落ちたら差し戻す。最後は人間の承認でDeploy。 |
 | 1:01–1:12 | ② デモ・戻り | 設計画面。Brainノード出現 → Agent v1.1 → アンバー経路 → 再操作で新しい警告 | 戻ると、Brainのノードが増え、法規認証Agentはv1.1、新しい経路ができている。もう一度R3にすると、警告が変わっています。 |
-| 1:12–1:20 | ③ チーム | 3人の顔写真とフルネーム(**Masahiro Kitagawa** / **Takuya Suzuki** / **Yuji Takabatake**)。肩書きはテキストのみ(北河・鈴木「トヨタ自動車 設計」／高畠「経営20年」)。ロゴは入れない | 私たちは3人。北河と鈴木は、いまもその設計現場にいます。高畠は20年の経営経験。 |
+| 1:12–1:20 | ③ チーム | 3人の顔写真とフルネーム(**Masahiro Kitagawa** / **Takuya Suzuki** / **Yuji Takabatake**)。肩書きはテキストのみ(北河・鈴木「大手自動車メーカー 設計」／高畠「経営20年」)。ロゴは入れない | 私たちは3人。北河と鈴木は、いまもその設計現場にいます。高畠は20年の経営経験。 |
 | 1:20–1:30 | ③ 締め | 破線の箱がもう一度出て、中のBrain/Agentが育つ → **Own Your Intelligence** 再掲 | 一人の却下が、20万人の知能になる。20万人を、20万乗に。しかも、何ひとつ外には出ない。自分の知能を持つ会社へ。 |
 
 ### Notes on the English narration / 英語版の注意点
@@ -69,7 +69,7 @@ This is the narration that gets recorded.
 One claim: **a company's most valuable knowledge is exactly what it can't let out, so the AI never gets it.** Everything else supports this.
 
 - **Confidential (the claim)**: value and secrecy go together. Because the knowledge is valuable it can't leave, and because it can't leave the AI never touches it. This contradiction is why AI doesn't really work inside large companies
-- **We're Toyota engineers (who is talking)**: we name the company we work at, so the claim comes from people on that floor, not from a case study about someone else
+- **We're Toyota engineers (who is talking)**: the narration names the company we work at, so the claim comes from people on that floor, not from a case study about someone else. The slides don't name it: on screen, the pain belongs to manufacturing as a whole
 - **100 years / KAIZEN / 200,000 people (the evidence)**: they only show, in three words, what that knowledge is. They are not the main story. A hundred years of design knowledge, a culture of daily improvement, the experience of 200,000 people — all inside the box
 - **Open-weight models inside the company (the answer)**: instead of taking the knowledge out, bring the model in. The box stays closed and the intelligence grows inside it
 - **200,000 to the power of 200,000 (the closing)**: one person's judgment becomes everyone's intelligence. Multiplication, not addition
@@ -77,7 +77,7 @@ One claim: **a company's most valuable knowledge is exactly what it can't let ou
 > 主張は1つ。**会社で一番価値のある知見ほど外に出せない。だからAIに載らない。** 残りはすべてこの補強。
 >
 > - **社外秘(主張)**: 価値と秘匿性は比例する。価値があるから外に出せず、外に出せないからAIが触れない。この矛盾が大企業でAIが本気で効かない理由
-> - **トヨタのエンジニア(語り手)**: 自分たちの会社の名前を出すことで、第三者の事例紹介ではなく、その現場にいる人の主張になる
+> - **トヨタのエンジニア(語り手)**: ナレーションで自分たちの会社の名前を出すことで、第三者の事例紹介ではなく、その現場にいる人の主張になる。スライドには社名を書かず、画面の上では製造業全体が抱えるペインとして見せる
 > - **100年 / KAIZEN / 20万人(裏付け)**: 「その知見とは具体的に何か」を3つで示すだけの役割。語りの主役にはしない。100年分の設計知見、毎日少しずつ良くする文化、20万人分の経験 — いずれも箱の中にある
 > - **open-weightを社内に置く(答え)**: 知見を外に出すのではなく、モデルを中に入れる。箱は閉じたまま、中で知能が育つ
 > - **20万人を20万乗に(締め)**: 一人の判断が全員の知能になる。足し算ではなく掛け算
@@ -106,15 +106,15 @@ The population-decline point was dropped. Next to the confidentiality point it m
 
 ### Company name and logos / 社名・ロゴの扱い
 
-**Name Toyota Motor Corporation when we introduce ourselves.** The name appears in the first line of the Problem act, in the small caption under the box, and in the Team act roles, as text only. Logos are never used.
+**Say Toyota in the narration only.** "We're Toyota engineers." opens the Problem act, so it is spoken and shown in the captions. The slides themselves don't write the company name: the headline and the caption under the box frame the problem as one every manufacturer has, and the Team roles say "major automaker". Logos are never used.
 
-- Because the company is named, show a small caption from 0:03 to the end: `Independent project. Not affiliated with Toyota. Demo data is fictional.` Without it, "This geometry cracked in 2019" could read as a real Toyota defect
+- Because the narration names the company, show a small caption from 0:03 to the end (on the slides and over the app scenes): `Independent project. Not affiliated with Toyota. Demo data is fictional.` Without it, "This geometry cracked in 2019" could read as a real Toyota defect
 - No years (1926/2026) on screen; the timeline is shown only as a span of "100 years"
 - KAIZEN is a general term widely used in the industry, so it is used as is
 
-> **自己紹介の場面ではトヨタ自動車の名前を出す。** 社名は課題幕の1文目、箱の下の小さなキャプション、チーム幕の肩書きに、文字だけで出す。ロゴは使わない。
+> **トヨタの名前はナレーションでだけ出す。** 課題幕の1文目「We're Toyota engineers.」で名乗るので、声と字幕には社名が出る。スライド自体には社名を書かない。見出しと箱の下のキャプションで、どの製造業にもある課題として見せ、チーム幕の肩書きは「大手自動車メーカー」とする。ロゴは使わない。
 >
-> - 社名を出すので、0:03から最後まで `Independent project. Not affiliated with Toyota. Demo data is fictional.` を小さく表示する。これがないと「2019年に割れている」がトヨタの実際の不具合に見えかねない
+> - ナレーションで社名を出すので、0:03から最後まで(スライドにもアプリの場面にも) `Independent project. Not affiliated with Toyota. Demo data is fictional.` を小さく表示する。これがないと「2019年に割れている」がトヨタの実際の不具合に見えかねない
 > - 画面に年号(1926/2026)は出さず、タイムラインは「100年」の幅としてのみ見せる
 > - KAIZEN は業界で広く使われる一般語なのでそのまま使う
 
@@ -159,7 +159,5 @@ The population-decline point was dropped. Next to the confidentiality point it m
 ## Open items / 未確定事項
 
 - **Source for "200,000 people"**: the figure is public. Add the source (which report, which scope) before the video is submitted
-- **The editable PPTX**: `slides/senpai-90s.pptx` was made before Toyota was named. Its Problem caption still says "the automaker we came from", its Team roles say "major automaker", and its team names are family names only. Update it to match the HTML slides before using it
 
 > - **「20万人」の出典**: 公開情報の数字。提出までに出典(どの資料の、どの範囲の数字か)を書き足す
-> - **編集用の PPTX**: `slides/senpai-90s.pptx` はトヨタを名乗る前に作られている。課題幕のキャプションが「the automaker we came from / 私たちがいた自動車メーカー」、チーム幕の肩書きが「major automaker」のままで、名前も名字だけ。使う前に HTML 版のスライドに合わせて直す
