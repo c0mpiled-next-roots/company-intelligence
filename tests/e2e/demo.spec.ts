@@ -147,7 +147,10 @@ test('reload resumes the same scene; Shift+R resets and keeps the passphrase', a
   await expect(page.getByTestId('deployed-bar')).toBeVisible();
 
   await page.locator('body').click({ position: { x: 5, y: 5 } });
-  await page.keyboard.press('Shift+R');
+  // Same shape as a key press with Japanese input on: key is "Process", only code says KeyR
+  await page.evaluate(() =>
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Process', code: 'KeyR', shiftKey: true, bubbles: true })),
+  );
   await expect(page.getByTestId('screen-design')).toBeVisible();
   await expect(page.getByTestId('ticket-badge')).toHaveText(/チケットなし/);
   expect(await page.evaluate(() => sessionStorage.getItem('senpai.liveToken'))).toBe('rehearsal-token');

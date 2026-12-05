@@ -75,8 +75,11 @@ export function App({ opts }: { opts: UrlOptions }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.shiftKey && (e.key === 'R' || e.key === 'r') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      // Match the physical key: with Japanese input on, e.key arrives as "Process" instead of "R"
+      const isR = e.code === 'KeyR' || e.key === 'R' || e.key === 'r';
+      if (e.shiftKey && isR && !e.metaKey && !e.ctrlKey && !e.altKey) {
         if (isTyping(document.activeElement)) return;
+        e.preventDefault();
         dispatch({ type: 'RESET' });
       }
     };
