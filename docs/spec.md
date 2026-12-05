@@ -16,6 +16,28 @@ It shows the company's intelligence growing as the company's own asset, not some
 > 事前に組んだ Software Factory がチケットをきっかけに動き、Company Brain・Agent・Agent同士の関係を更新する。
 > 会社の intelligence が、借り物ではなく自社の資産として育っていく様子を見せる。
 
+## What the demo shows / このデモが示す仕組み
+
+The flow above follows the idea of KAIZEN: each person's daily judgment on the floor makes the whole company better. The demo shows three mechanisms behind it.
+
+| Mechanism | How it appears in the demo |
+|---|---|
+| Backpropagation | A designer's Reject, a signal from the floor, is written back upstream into the Brain, the Agents, and the routes between them (ticket #128) |
+| Forgetting / Reinforcement | Adding the new regulation does not erase the past defect (FLG-2019-10). The new warning still cites the cracking record, while the recommendation changes from "revert to R5" to "keep R3 and add ribs" |
+| Owned models | Each Agent is a model the company owns. The Regulatory Agent going from v1.0 to v1.1 means the company updated its own model with its own data |
+
+Moving knowledge along with people when they transfer between departments (Transfer) is out of scope for this demo. Mention it as the next step in the pitch.
+
+> 上の流れは KAIZEN の考え方に沿っている。現場の一人ひとりの日々の判断が、会社全体を良くする。デモでは、その裏にある3つの仕組みを見せる。
+>
+> | 仕組み | デモでの見え方 |
+> |---|---|
+> | Backpropagation(現場から上流への書き戻し) | 設計者の Reject という現場のシグナルが、上流の Brain・Agent・経路に書き戻される(チケット #128) |
+> | Forgetting / Reinforcement(忘却と強化) | 新しい法規を入れても、過去の不具合(FLG-2019-10)は消さない。新しい警告も割れ実績に触れたうえで、推奨が「R5に戻す」から「R3のままリブを追加」に変わる |
+> | Owned models(自社モデルの所有) | 各Agentは会社が所有するモデル。法規認証Agentの v1.0 → v1.1 は、自社データで自社のモデルを更新したことを表す |
+>
+> 人の異動に合わせて知識が移る仕組み(Transfer)は、このデモでは作らない。発表で「次の一手」として触れる。
+
 ## Screen layout / 画面構成
 
 Switch between two screens within one app (one URL).
