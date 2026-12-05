@@ -277,6 +277,21 @@ button:disabled {
   color: var(--text);
 }
 
+.restart-button {
+  border: 1px solid var(--line-2);
+  border-radius: 7px;
+  background: transparent;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.restart-button:hover {
+  background: var(--panel-3);
+  color: var(--text);
+}
+
 .demo-note {
   font-size: 11px;
   color: var(--dim);

@@ -102,6 +102,16 @@ for (const lang of ['ja', 'en'] as const) {
     await page.getByTestId('r3-button').click();
     await expect(page.getByTestId('new-warning')).toContainText(T.newWarning);
     await expect(page.getByTestId('new-warning')).toContainText(T.source);
+
+    // Start over from the new warning: back to the initial state in the same language
+    await page.getByTestId('restart-button').click();
+    await expect(page.getByTestId('new-warning')).toBeHidden();
+    await expect(page.getByTestId('deploy-chip')).toHaveCount(0);
+    await expect(page.getByTestId('brain-node-added')).toHaveCount(0);
+    await expect(page.getByTestId('agent-regulatory-version')).toHaveText('v1.0');
+    await expect(page.getByTestId(`lang-${lang}`)).toHaveClass(/is-active/);
+    await page.getByTestId('r3-button').click();
+    await expect(page.getByTestId('warning-card')).toContainText(T.oldWarning);
   });
 }
 

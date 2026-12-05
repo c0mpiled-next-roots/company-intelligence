@@ -64,6 +64,14 @@ export function Header() {
             </button>
           ))}
         </div>
+        <button
+          className="restart-button"
+          onClick={() => dispatch({ type: 'RESET' })}
+          title="Shift+R"
+          data-testid="restart-button"
+        >
+          ↺ {t('warn.restart')}
+        </button>
       </div>
     </header>
   );
