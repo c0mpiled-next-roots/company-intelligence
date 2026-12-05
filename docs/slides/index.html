@@ -157,7 +157,7 @@
   <section class="slide" data-slide="problem">
     <div class="probwrap">
       <h2 class="headline" data-beat="1"
-          data-t="A company's most valuable knowledge is the one thing it <em>can't let out</em>.|会社で一番価値のある知見ほど、<em>外に出せない</em>。"></h2>
+          data-t="A manufacturer's most valuable knowledge is the one thing it <em>can't let out</em>.|製造業で一番価値のある知見ほど、<em>外に出せない</em>。"></h2>
 
       <div class="probrow">
         <div class="outside" data-beat="2">
@@ -211,7 +211,7 @@
       </div>
 
       <p class="fromcap" data-beat="3"
-         data-t="Toyota Motor Corporation|トヨタ自動車"></p>
+         data-t="The same wall at every manufacturer|どの製造業にも、同じ壁がある"></p>
     </div>
   </section>
 
@@ -276,12 +276,12 @@
       <div class="person" data-beat="1">
         <div class="avatar">K</div>
         <p class="pname">Masahiro Kitagawa</p>
-        <p class="prole" data-t="Design, Toyota Motor Corporation|トヨタ自動車 設計"></p>
+        <p class="prole" data-t="Design, major automaker|大手自動車メーカー 設計"></p>
       </div>
       <div class="person" data-beat="1">
         <div class="avatar">S</div>
         <p class="pname">Takuya Suzuki</p>
-        <p class="prole" data-t="Design, Toyota Motor Corporation|トヨタ自動車 設計"></p>
+        <p class="prole" data-t="Design, major automaker|大手自動車メーカー 設計"></p>
       </div>
       <div class="person" data-beat="1">
         <div class="avatar">T</div>
@@ -326,13 +326,13 @@ const STEPS = [
     en:'The AI never sees it.',
     ja:'だからAIに載らない。' },
   { slide:'problem', beat:3, t:'0:11',
-    en:'A hundred years of design, kaizen, 200,000 people — all locked inside.',
-    ja:'100年の設計知見も、KAIZENも、20万人の経験も、社内に閉じたまま。' },
+    en:'A hundred years, kaizen, 200,000 people — all locked inside.',
+    ja:'100年の知見も、KAIZENも、20万人の経験も、社内に閉じたまま。' },
   { slide:'loop',    beat:1, t:'0:16',
     en:'Our answer: open-weight models, running inside the company. Nothing leaves.',
     ja:'答えは、open-weightのモデルを社内に置くこと。知見は外に出ないまま、' },
   { slide:'loop',    beat:2, t:'0:21',
-    en:'One engineer rejects a suggestion — and the whole company learns.',
+    en:'One rejection, and the whole company learns.',
     ja:'一人の却下が、会社の知能になる。' },
   { slide:'cut',     beat:0, t:'0:25',
     en:'[ app capture — 0:25 to 1:12 ]',
@@ -403,7 +403,7 @@ function render() {
   const loop = document.querySelector('[data-slide="loop"]');
   loop.querySelector('.boundary').classList.toggle('running', step.slide === 'loop');
   document.getElementById('dots-b').classList.toggle('lit', step.slide === 'loop' && step.beat >= 2);
-  // disclaimer: from the first mention of Toyota to the end
+  // disclaimer: from the first mention of Toyota (in the narration) to the end
   document.getElementById('disclaimer').classList.toggle('on', i >= 1);
 
   document.getElementById('hud-tc').textContent = step.t;
