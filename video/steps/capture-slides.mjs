@@ -14,7 +14,15 @@ const CAPTURE_CSS = `.wordmark{bottom:170px!important}.teamline{bottom:190px!imp
 const FADE_LEAD = 0.2; // press slightly early: slides fade in over 0.45 s
 
 const toSec = (t) => t.split(':').reduce((m, s) => m * 60 + Number(s), 0);
-const firstWords = (s) => normWords(s).split(' ').slice(0, 4).join(' ');
+/** When the narration reaches a step: its first 4 words, then 3, then 2 (a short sentence can be its own caption). */
+function stepTime(tl, en) {
+  const w = normWords(en).split(' ');
+  for (let n = Math.min(4, w.length); n >= 2; n--) {
+    const at = narrationAt(tl, w.slice(0, n).join(' '));
+    if (at != null) return at;
+  }
+  return null;
+}
 
 async function openDeck(name) {
   const rec = await openRecorder(name);
@@ -33,9 +41,9 @@ async function recordPart(name, tl, from, to, videoStart, videoEnd) {
   rec.mark('start');
   for (let i = from + 1; i < to; i++) {
     const s = steps[i];
-    const said = narrationAt(tl, firstWords(s.en));
+    const said = stepTime(tl, s.en);
     const at = (said ?? toSec(s.t)) - FADE_LEAD - videoStart;
-    if (said == null) console.warn(`  [${name}] step ${i}: "${firstWords(s.en)}" not found in the narration; using ${s.t}`);
+    if (said == null) console.warn(`  [${name}] step ${i}: "${s.en}" not found in the narration; using ${s.t}`);
     await rec.until('start', at);
     await rec.page.keyboard.press('ArrowRight');
     rec.mark(`step-${i}-${s.slide}`);
