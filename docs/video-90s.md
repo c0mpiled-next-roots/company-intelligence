@@ -7,6 +7,7 @@
 - Recorded language: English. The Japanese version is for checking intent only
 - Slides: [slides/index.html](./slides/index.html) — every act except the demo. `→` advances a beat, `L` switches language, `H` hides the HUD
 - For editing: [slides/senpai-90s.pptx](./slides/senpai-90s.pptx) — the same five slides in a form PowerPoint or Canva can edit. Each page's notes hold the time, the English and Japanese narration, and editing notes. The How-it-works act (0:16–0:25) is the exception: the signal running around the loop and the dots lighting up at once can't be reproduced in PowerPoint, so that act is a screen capture of the HTML version
+- Prompter: [prompter.html](./prompter.html) — a 90 s teleprompter for recording this narration. `Space` starts, `1`–`8` jump to an act, "Load video…" plays a cut beside the script and the clock follows it. Its script is a copy of the table below: change both in the same commit
 
 > - 対象RFS: YC「Own Your Intelligence」(Jon Xu)
 > - アプリ仕様: [docs/spec.md](./spec.md)
@@ -15,6 +16,7 @@
 > - 収録する言語: 英語。日本語版は意図確認用
 > - スライド: [slides/index.html](./slides/index.html) — デモ以外の幕。`→`でビート送り、`L`で言語切替、`H`でHUD非表示
 > - 編集用: [slides/senpai-90s.pptx](./slides/senpai-90s.pptx) — 同じ5枚をPowerPoint/Canvaで差し替え可能な形に。各ページのノートに時間・英日ナレーション・編集メモ。ただし仕組み幕(0:16–0:25)だけは、ループを回る信号とドットの一斉点灯がPowerPointで再現できないため、HTML版を画面収録して差し込む
+> - プロンプター: [prompter.html](./prompter.html) — このナレーションを収録するための90秒テレプロンプター。`Space`で開始、`1`–`8`で幕へ移動、「Load video…」で動画を横に流すと時計が動画に追従する。原稿は下の表のコピーなので、両方を同じコミットで直す
 
 ## Structure and narration (English, recorded) / 構成と原稿(英語・収録用)
 
