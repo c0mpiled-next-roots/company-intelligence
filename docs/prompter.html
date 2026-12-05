@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narration Prompter</title>
+<style>
+  :root {
+    --bg: #0b0d10; --panel: #14181d; --line: #262c34; --ink: #f3f5f7; --dim: #7c8794;
+    --past: #4a525c; --accent: #ffc24b; --cy: #39e6d0;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    display: flex; flex-direction: column;
+  }
+  header {
+    display: flex; align-items: center; gap: 16px; padding: 12px 20px;
+    border-bottom: 1px solid var(--line); flex-wrap: wrap;
+  }
+  #clock { font: 600 34px/1 ui-monospace, Menlo, monospace; color: var(--cy); min-width: 150px; }
+  #clock small { font-size: 16px; color: var(--dim); }
+  #act { font-size: 18px; color: var(--accent); font-weight: 600; letter-spacing: .04em; }
+  #actTime { color: var(--dim); font-family: ui-monospace, Menlo, monospace; }
+  #remain { margin-left: auto; font: 600 22px/1 ui-monospace, Menlo, monospace; color: var(--dim); }
+  #remain.soon { color: var(--accent); }
+  #bar { display: flex; height: 8px; background: var(--panel); position: relative; }
+  #bar .seg { border-right: 2px solid var(--bg); background: #1f252c; cursor: pointer; }
+  #bar .seg.done { background: #2f3740; }
+  #bar .seg.cur { background: #3d3420; }
+  #playhead { position: absolute; top: -3px; bottom: -3px; width: 3px; background: var(--accent); }
+  main { flex: 1; display: flex; min-height: 0; }
+  #script { flex: 1; overflow-y: auto; padding: 28px 40px 50vh; scroll-behavior: smooth; }
+  .block { margin-bottom: 36px; opacity: .45; transition: opacity .2s; }
+  .block.cur { opacity: 1; }
+  .block h2 {
+    margin: 0 0 10px; font-size: 15px; color: var(--dim); font-weight: 600; letter-spacing: .06em;
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  .block.cur h2 { color: var(--accent); }
+  .text { font-size: clamp(30px, 4.2vw, 56px); line-height: 1.32; font-weight: 600; }
+  .s { transition: color .15s; }
+  .block.cur .s.past { color: var(--past); }
+  .block.cur .s.now { color: #fff; background: linear-gradient(transparent 62%, #ffc24b55 62%); }
+  .block.cur .s.next { color: #b8c0c9; }
+  .note { margin-top: 10px; font-size: 15px; color: var(--dim); }
+  aside { width: 0; overflow: hidden; border-left: 1px solid var(--line); background: #000; display: flex; }
+  aside.on { width: 38vw; }
+  aside video { width: 100%; align-self: center; }
+  footer {
+    display: flex; gap: 8px; align-items: center; padding: 10px 20px; border-top: 1px solid var(--line);
+    flex-wrap: wrap; color: var(--dim); font-size: 13px;
+  }
+  button, label.btn {
+    background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px;
+    padding: 7px 12px; font: inherit; font-size: 14px; cursor: pointer;
+  }
+  button:hover, label.btn:hover { border-color: var(--dim); }
+  #play { border-color: var(--cy); color: var(--cy); min-width: 92px; }
+  input[type=file] { display: none; }
+  kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font-family: ui-monospace, Menlo, monospace; }
+  .keys { margin-left: auto; }
+  body.mirror #script { transform: scaleX(-1); }
+  @media (max-width: 700px) {
+    #script { padding: 20px 16px 50vh; }
+    aside.on { width: 0; }
+    .keys { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div id="clock">0:00.0 <small>/ 1:30</small></div>
+  <div>
+    <div id="act">—</div>
+    <div id="actTime"></div>
+  </div>
+  <div id="remain" title="Time left in this act"></div>
+</header>
+<div id="bar"><div id="playhead"></div></div>
+<main>
+  <div id="script"></div>
+  <aside id="side"><video id="video" controls playsinline></video></aside>
+</main>
+<footer>
+  <button id="play">▶ Start</button>
+  <button id="back">−1s</button>
+  <button id="fwd">+1s</button>
+  <button id="reset">Reset</button>
+  <label class="btn">Load video…<input id="file" type="file" accept="video/*"></label>
+  <button id="mirror">Mirror</button>
+  <span class="keys"><kbd>Space</kbd> start/pause · <kbd>←</kbd><kbd>→</kbd> ±1s · <kbd>1</kbd>–<kbd>8</kbd> jump to act · <kbd>R</kbd> reset · <kbd>M</kbd> mirror</span>
+</footer>
+
+<script>
+// English narration from docs/video-90s.md (branch docs/video-90s).
+// The closing follows main's latest Japanese closing (open skeleton, private contents).
+const SCRIPT = [
+  { t: [0, 4],   act: "⓪ Title",          text: "Own your intelligence.",
+    note: "Then 1.5s of silence + sound effect." },
+  { t: [4, 16],  act: "① Problem",        text: "At the automaker we came from: a hundred years of design knowledge, and a culture of kaizen. 200,000 people in Japan. But in 2026, the world is heading toward fewer people.",
+    note: "Say “two hundred thousand”. If running long, drop “in Japan”." },
+  { t: [16, 25], act: "① How it works",   text: "Our answer isn't fewer people — it's 200,000, to the power of 200,000. One rejection, and the whole company learns." },
+  { t: [25, 42], act: "② Demo · CAD",     text: "R5 to R3. The AI stops him. The warning comes from the Company Brain — the company's own record of past failures. “This geometry cracked in 2019.” Not a generic model. Its own history. But the engineer has a reason. Reject. “The regulation changed.” Ticket 128." },
+  { t: [42, 61], act: "② Demo · Factory", text: "From here, a Software Factory we built in advance takes over. It researches the regulation, diffs it against the old version, decides what in the Brain and the Agents to update, and three Agents plan in parallel. Build. QA. If it fails, send it back. Then a human approves, and it deploys." },
+  { t: [61, 72], act: "② Demo · Return",  text: "Back in the workspace: a new node in the Brain, the regulation Agent at v1.1, a new path to the structures Agent. Try R3 again — the warning has changed." },
+  { t: [72, 81], act: "③ Team",           text: "There are three of us. Kitagawa and Suzuki lived in that design room. Takabatake brings twenty years of running companies." },
+  { t: [81, 90], act: "③ Closing",        text: "One person's kaizen becomes the intelligence of 200,000. The contents stay the company's. The skeleton belongs to everyone." },
+];
+const TOTAL = 90;
+
+// Split each act into sentences and give each a time slice proportional to its word count.
+const sentencesOf = (text) => text.split(/(?<=[.?!]”?)\s+/).map(s => s.trim()).filter(Boolean);
+SCRIPT.forEach(b => {
+  const parts = sentencesOf(b.text);
+  const words = parts.map(p => p.split(/\s+/).length);
+  const sum = words.reduce((a, c) => a + c, 0);
+  let acc = b.t[0];
+  b.parts = parts.map((p, i) => {
+    const start = acc;
+    acc += (b.t[1] - b.t[0]) * words[i] / sum;
+    return { text: p, start, end: acc };
+  });
+});
+
+const $ = (id) => document.getElementById(id);
+const fmt = (s) => {
+  s = Math.max(0, s);
+  const m = Math.floor(s / 60), sec = s - m * 60;
+  return `${m}:${sec.toFixed(1).padStart(4, "0")}`;
+};
+const fmtShort = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+// Build DOM
+const scriptEl = $("script"), bar = $("bar");
+SCRIPT.forEach((b, i) => {
+  const el = document.createElement("section");
+  el.className = "block";
+  el.innerHTML = `<h2>${i + 1} · ${fmtShort(b.t[0])}–${fmtShort(b.t[1])} · ${b.act}</h2>`;
+  const tx = document.createElement("div");
+  tx.className = "text";
+  b.parts.forEach(p => {
+    const sp = document.createElement("span");
+    sp.className = "s";
+    sp.textContent = p.text + " ";
+    tx.appendChild(sp);
+    p.el = sp;
+  });
+  el.appendChild(tx);
+  if (b.note) {
+    const n = document.createElement("div");
+    n.className = "note";
+    n.textContent = b.note;
+    el.appendChild(n);
+  }
+  scriptEl.appendChild(el);
+  b.el = el;
+
+  const seg = document.createElement("div");
+  seg.className = "seg";
+  seg.style.width = `${(b.t[1] - b.t[0]) / TOTAL * 100}%`;
+  seg.title = b.act;
+  seg.onclick = () => seek(b.t[0]);
+  bar.insertBefore(seg, $("playhead"));
+  b.seg = seg;
+});
+
+// Clock: follows the loaded video if there is one, otherwise an internal timer.
+const video = $("video");
+let hasVideo = false, running = false, base = 0, startedAt = 0;
+const now = () => hasVideo ? video.currentTime
+  : running ? base + (performance.now() - startedAt) / 1000 : base;
+
+function play() {
+  if (hasVideo) { video.play(); return; }
+  if (now() >= TOTAL) base = 0;
+  startedAt = performance.now(); running = true; syncButton();
+}
+function pause() {
+  if (hasVideo) { video.pause(); return; }
+  base = now(); running = false; syncButton();
+}
+function toggle() { isPlaying() ? pause() : play(); }
+function isPlaying() { return hasVideo ? !video.paused : running; }
+function seek(t) {
+  t = Math.min(Math.max(0, t), TOTAL);
+  if (hasVideo) { video.currentTime = t; return; }
+  base = t; startedAt = performance.now();
+  lastAct = -1; render();
+}
+function syncButton() { $("play").textContent = isPlaying() ? "❚❚ Pause" : "▶ Start"; }
+
+let lastAct = -1;
+function render() {
+  const t = now();
+  if (!hasVideo && running && t >= TOTAL) { base = TOTAL; running = false; syncButton(); }
+  const tt = Math.min(t, TOTAL);
+  $("clock").innerHTML = `${fmt(tt)} <small>/ ${fmtShort(TOTAL)}</small>`;
+  $("playhead").style.left = `calc(${tt / TOTAL * 100}% - 1px)`;
+
+  let ai = SCRIPT.findIndex(b => tt < b.t[1]);
+  if (ai < 0) ai = SCRIPT.length - 1;
+  const cur = SCRIPT[ai];
+  $("act").textContent = `${ai + 1} · ${cur.act}`;
+  $("actTime").textContent = `${fmtShort(cur.t[0])}–${fmtShort(cur.t[1])}`;
+  const left = cur.t[1] - tt;
+  $("remain").textContent = `${left.toFixed(1)}s`;
+  $("remain").className = left < 3 ? "soon" : "";
+
+  SCRIPT.forEach((b, i) => {
+    b.el.classList.toggle("cur", i === ai);
+    b.seg.className = "seg" + (i < ai ? " done" : i === ai ? " cur" : "");
+    if (i !== ai) return;
+    b.parts.forEach(p => {
+      p.el.className = "s " + (tt >= p.end ? "past" : tt >= p.start ? "now" : "next");
+    });
+  });
+  if (ai !== lastAct) {
+    lastAct = ai;
+    cur.el.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+  requestAnimationFrame(render);
+}
+
+// Controls
+$("play").onclick = toggle;
+$("back").onclick = () => seek(now() - 1);
+$("fwd").onclick = () => seek(now() + 1);
+$("reset").onclick = () => { pause(); seek(0); };
+$("mirror").onclick = () => document.body.classList.toggle("mirror");
+$("file").onchange = (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  base = now(); running = false;
+  video.src = URL.createObjectURL(f);
+  hasVideo = true;
+  $("side").classList.add("on");
+  video.onloadedmetadata = () => { video.currentTime = Math.min(base, video.duration || base); };
+  video.onplay = video.onpause = syncButton;
+};
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.code === "Space") { e.preventDefault(); toggle(); }
+  else if (e.key === "ArrowLeft") seek(now() - 1);
+  else if (e.key === "ArrowRight") seek(now() + 1);
+  else if (e.key === "r" || e.key === "R") { pause(); seek(0); }
+  else if (e.key === "m" || e.key === "M") document.body.classList.toggle("mirror");
+  else if (/^[1-8]$/.test(e.key)) seek(SCRIPT[+e.key - 1].t[0]);
+});
+
+render();
+</script>
+</body>
+</html>
