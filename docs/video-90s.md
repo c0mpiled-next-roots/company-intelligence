@@ -30,7 +30,7 @@ This is the narration that gets recorded.
 | 0:25–0:42 | ② Demo・CAD | Design screen. R5→R3 → in the Brain, the `FLG-2019-10` node, the R5→R3 change node and the link between them glow; the warning card names FLG-2019-10 and ends with "— Quality Agent" → Reject → reason picker → #128 badge | R5 to R3. The AI stops him. The warning comes from the Company Brain — our own record of past failures. "This geometry cracked in 2019." But he has a reason. Reject. "The regulation changed." Ticket 128. |
 | 0:42–1:01 | ② Demo・Factory | Factory screen. Steps 1→9. Three-way fan-out, red QA send-back, approval click | Now a Software Factory we built takes over. It researches the regulation, diffs it against the old version, decides what to update, and three Agents plan in parallel. Build. QA. If it fails, send it back. Then a human approves, and it deploys. |
 | 1:01–1:12 | ② Demo・Return | Design screen. A Brain node appears → Agent v1.1 → amber route → redo the change, new warning | Back in the workspace: a new Brain node, the regulation Agent at v1.1, a new route. Try R3 again — the warning has changed. |
-| 1:12–1:20 | ③ Team | Three headshots with full names: **Masahiro Kitagawa**, **Takuya Suzuki**, **Yuji Takabatake**. Roles as text only (Kitagawa, Suzuki: "Design, major automaker" / Takabatake: "20 years running companies"). No logos | There are three of us. Kitagawa and Suzuki work in that design room. Takabatake brings twenty years of running companies. |
+| 1:12–1:20 | ③ Team | Three headshots with full names: **Masahiro Kitagawa**, **Takuya Suzuki**, **Yuji Takabatake**. Roles as text only (Kitagawa, Suzuki: "Design, major automaker" / Takabatake: "Software engineer, 20 years"). No logos | There are three of us. Kitagawa and Suzuki work in that design room. Takabatake brings twenty years as a software engineer. |
 | 1:20–1:30 | ③ Closing | The dashed box appears once more, and the Brain/Agents inside it grow → **Own Your Intelligence** again | One rejection becomes the intelligence of 200,000 — 200,000, to the power of 200,000. And none of it ever leaves. |
 
 ### Japanese version (for checking intent) / 日本語版(意図確認用)
@@ -43,7 +43,7 @@ This is the narration that gets recorded.
 | 0:25–0:42 | ② デモ・CAD | 設計画面。R5→R3 → Brain の `FLG-2019-10` ノード、R5→R3 の変更ノード、その間の線が光る。警告カードは FLG-2019-10 に触れ、末尾に「— 品質保証Agent」 → Reject → 理由選択 → #128バッジ | R5をR3へ。AIが止めます。根拠はCompany Brain、自社の過去の不具合記録です。「この形状は2019年に割れている」。でも設計者には理由がある。Reject。「法規が変わった」。チケット#128。 |
 | 0:42–1:01 | ② デモ・Factory | Factory画面。工程1→9。3並列のfan-out、QA差し戻しの赤、承認クリック | ここからは、私たちが組んだSoftware Factoryが動きます。法規を調べ、旧版との差分を取り、何を更新するか決め、3つのAgentが並列で計画する。実装、QA、落ちたら差し戻す。最後は人間の承認でDeploy。 |
 | 1:01–1:12 | ② デモ・戻り | 設計画面。Brainノード出現 → Agent v1.1 → アンバー経路 → 再操作で新しい警告 | 戻ると、Brainのノードが増え、法規認証Agentはv1.1、新しい経路ができている。もう一度R3にすると、警告が変わっています。 |
-| 1:12–1:20 | ③ チーム | 3人の顔写真とフルネーム(**Masahiro Kitagawa** / **Takuya Suzuki** / **Yuji Takabatake**)。肩書きはテキストのみ(北河・鈴木「大手自動車メーカー 設計」／高畠「経営20年」)。ロゴは入れない | 私たちは3人。北河と鈴木は、いまもその設計現場にいます。高畠は20年の経営経験。 |
+| 1:12–1:20 | ③ チーム | 3人の顔写真とフルネーム(**Masahiro Kitagawa** / **Takuya Suzuki** / **Yuji Takabatake**)。肩書きはテキストのみ(北河・鈴木「大手自動車メーカー 設計」／髙畠「ソフトウェアエンジニア 20年」)。ロゴは入れない | 私たちは3人。北河と鈴木は、いまもその設計現場にいます。髙畠はソフトウェアエンジニア歴20年。 |
 | 1:20–1:30 | ③ 締め | 破線の箱がもう一度出て、中のBrain/Agentが育つ → **Own Your Intelligence** 再掲 | 一人の却下が、20万人の知能になる。20万人を、20万乗に。しかも、何ひとつ外には出ない。自分の知能を持つ会社へ。 |
 
 ### Notes on the English narration / 英語版の注意点
