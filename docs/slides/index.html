@@ -45,6 +45,15 @@
   #netbg{position:absolute;inset:0;opacity:.11}
 
   /* ---- problem: 3 columns ---- */
+  .probwrap{display:flex;flex-direction:column;align-items:center;gap:72px}
+  .eyebrow{position:relative;height:44px;width:1600px;text-align:center;font-size:34px;letter-spacing:.08em}
+  .eyebrow span{position:absolute;left:0;right:0;transition:opacity .6s ease}
+  .eyebrow .mf{opacity:0;color:var(--dim)}
+  .wide .eyebrow .co{opacity:0}
+  .wide .eyebrow .mf{opacity:1}
+  .wide .col:not(:last-child){opacity:.35;transition:opacity .6s ease}
+  .declinecurve,.declinecap{opacity:0;transition:opacity .6s ease}
+  .wide .declinecurve,.wide .declinecap{opacity:1}
   .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:96px;width:1600px;align-items:end}
   .col{height:430px;display:flex;flex-direction:column;justify-content:flex-end;gap:34px}
   .cap{font-size:30px;line-height:1.35;color:var(--fg)}
@@ -99,13 +108,16 @@
   .punch b{color:var(--amber);font-weight:650}
 
   /* ---- team ---- */
-  .team{display:grid;grid-template-columns:repeat(3,320px);gap:80px}
+  .team{display:grid;grid-template-columns:repeat(3,440px);gap:40px}
   .person{text-align:center}
-  .avatar{width:320px;height:320px;border-radius:50%;background:var(--panel);
+  .avatar{width:320px;height:320px;margin:0 auto;border-radius:50%;background:var(--panel);
     display:grid;place-items:center;font-size:84px;color:var(--line);overflow:hidden}
   .avatar img{width:100%;height:100%;object-fit:cover}
   .pname{margin-top:30px;font-size:38px}
   .prole{margin-top:10px;font-size:22px;color:var(--dim);line-height:1.4}
+  .disclaimer{position:absolute;right:40px;bottom:30px;font-size:16px;color:var(--dim);
+    letter-spacing:.02em;opacity:0;transition:opacity .45s ease}
+  .disclaimer.on{opacity:.8}
   .teamline{position:absolute;bottom:96px;left:0;right:0;text-align:center;
     font-size:28px;color:var(--amber)}
 
@@ -143,6 +155,8 @@
 
   <!-- 0:04 PROBLEM -->
   <section class="slide" data-slide="problem">
+    <div class="probwrap">
+    <p class="eyebrow" data-beat="1"><span class="co">Toyota Motor Corporation</span><span class="mf" data-t="Across manufacturing|製造業全体で"></span></p>
     <div class="cols">
       <div class="col" data-beat="1">
         <div class="stack" id="stack"></div>
@@ -173,9 +187,10 @@
                 stroke-width="2.5" stroke-linecap="round"/>
           <path d="M414 56 l-16 -10 M414 56 l-2 -18" fill="none" stroke="var(--dim)" stroke-width="2.5"/>
         </svg>
-        <p class="cap" data-t="200,000 people — and 2026 is heading toward fewer|20万人 — そして2026年、人は減っていく"></p>
+        <p class="cap"><span data-t="200,000 people in Japan|国内で20万人"></span><span class="declinecap" data-t=" — fewer every year| — 年々減っていく"></span></p>
         <p class="dotnote" data-t="1 dot &#8776; 400 people|1ドット &#8776; 400人"></p>
       </div>
+    </div>
     </div>
   </section>
 
@@ -239,22 +254,22 @@
     <div class="team">
       <div class="person" data-beat="1">
         <div class="avatar">K</div>
-        <p class="pname" data-t="Kitagawa|北河"></p>
-        <p class="prole" data-t="Design, major automaker|大手自動車メーカー 設計"></p>
+        <p class="pname">Masahiro Kitagawa</p>
+        <p class="prole" data-t="Design, Toyota Motor Corporation|トヨタ自動車 設計"></p>
       </div>
       <div class="person" data-beat="1">
         <div class="avatar">S</div>
-        <p class="pname" data-t="Suzuki|鈴木"></p>
-        <p class="prole" data-t="Design, major automaker|大手自動車メーカー 設計"></p>
+        <p class="pname">Takuya Suzuki</p>
+        <p class="prole" data-t="Design, Toyota Motor Corporation|トヨタ自動車 設計"></p>
       </div>
       <div class="person" data-beat="1">
         <div class="avatar">T</div>
-        <p class="pname" data-t="Takabatake|高畠"></p>
+        <p class="pname">Yuji Takabatake</p>
         <p class="prole" data-t="20 years running companies|経営20年"></p>
       </div>
     </div>
     <p class="teamline" data-beat="1"
-       data-t="Not the people who build the tools. The people who needed them.|作る側ではなく、使う側にいた3人"></p>
+       data-t="Not the people who build the tools. The people who need them.|作る側ではなく、使う側にいる3人"></p>
   </section>
 
   <!-- 1:21 CLOSING -->
@@ -262,10 +277,12 @@
     <svg class="netbg-clone" id="netbg2" style="position:absolute;inset:0;opacity:.11" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg>
     <div class="center">
       <h1>Own Your Intelligence</h1>
-      <p class="tagline" data-t="Confidential, and still growing.|社外秘のまま、賢くなる。"></p>
+      <p class="tagline" data-t="The intelligence stays ours. The skeleton, everyone's.|中身は会社のもの。骨格は、みんなのもの。"></p>
     </div>
     <div class="wordmark">SenpAI</div>
   </section>
+
+  <p class="disclaimer" id="disclaimer" data-t="Independent project. Not affiliated with Toyota. Demo data is fictional.|独立プロジェクト。トヨタとは無関係。デモのデータは架空です。"></p>
 
 </div>
 
@@ -282,14 +299,17 @@ const STEPS = [
     en:'Own your intelligence.',
     ja:'Own your intelligence.' },
   { slide:'problem', beat:1, t:'0:04',
-    en:'At the automaker we came from: a hundred years of design knowledge,',
-    ja:'私たちがいた自動車メーカーには、100年分の設計の知見と、' },
+    en:"We're engineers at Toyota Motor Corporation. A hundred years of design knowledge,",
+    ja:'私たちはトヨタ自動車のエンジニアです。100年分の設計の知見、' },
   { slide:'problem', beat:2, t:'0:09',
-    en:'and a culture of kaizen.',
-    ja:'KAIZENの文化があります。' },
-  { slide:'problem', beat:3, t:'0:12',
-    en:'200,000 people in Japan. But in 2026, the world is heading toward fewer people.',
-    ja:'国内で20万人。でも2026年、世界は人が減る方向に向かっています。' },
+    en:'a culture of kaizen,',
+    ja:'KAIZENの文化、' },
+  { slide:'problem', beat:3, t:'0:11',
+    en:'200,000 people in Japan.',
+    ja:'国内で20万人。' },
+  { slide:'problem', beat:4, t:'0:13',
+    en:'But across manufacturing, the people are getting fewer.',
+    ja:'でも製造業全体で、人は減っていきます。' },
   { slide:'loop',    beat:1, t:'0:16',
     en:"Our answer isn't fewer people —",
     ja:'私たちの答えは、人を減らすことではなく、' },
@@ -300,11 +320,11 @@ const STEPS = [
     en:'[ app capture — 0:25 to 1:12 ]',
     ja:'[ アプリの画面収録 — 0:25〜1:12 ]' },
   { slide:'team',    beat:1, t:'1:12',
-    en:'There are three of us. Kitagawa and Suzuki lived in that design room. Takabatake brings twenty years of running companies.',
-    ja:'私たちは3人。北河と鈴木は、その設計現場そのものにいました。高畠は20年の経営経験。' },
+    en:'There are three of us. Kitagawa and Suzuki work in that design room. Takabatake brings twenty years of running companies.',
+    ja:'私たちは3人。北河と鈴木は、いまもその設計現場にいます。高畠は20年の経営経験。' },
   { slide:'closing', beat:1, t:'1:21',
-    en:"One person's kaizen becomes the intelligence of 200,000. Confidential, and still growing. A company that owns its own intelligence.",
-    ja:'一人のKAIZENが、20万人の知能になる。社外秘のまま、会社が自分のintelligenceを持つ。' },
+    en:"One person's kaizen becomes the intelligence of 200,000. The intelligence stays ours. The skeleton, everyone's.",
+    ja:'一人のKAIZENが、20万人の知能になる。中身は会社のもの。骨格は、みんなのもの。' },
 ];
 
 let i = 0, lang = 'en';
@@ -365,6 +385,10 @@ function render() {
   const loop = document.querySelector('[data-slide="loop"]');
   loop.querySelector('.boundary').classList.toggle('running', step.slide === 'loop');
   document.getElementById('dots-b').classList.toggle('lit', step.slide === 'loop' && step.beat >= 2);
+  // problem: widen from Toyota to manufacturing on the last beat
+  document.querySelector('[data-slide="problem"]').classList.toggle('wide', step.slide === 'problem' && step.beat >= 4);
+  // disclaimer: from the first mention of Toyota to the end
+  document.getElementById('disclaimer').classList.toggle('on', i >= 1);
 
   document.getElementById('hud-tc').textContent = step.t;
   document.getElementById('hud-nar').textContent = step[lang];
