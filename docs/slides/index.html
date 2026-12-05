@@ -44,22 +44,23 @@
   .tagline{margin-top:36px;font-size:34px;color:var(--amber)}
   #netbg{position:absolute;inset:0;opacity:.11}
 
-  /* ---- problem: 3 columns ---- */
-  .probwrap{display:flex;flex-direction:column;align-items:center;gap:72px}
-  .eyebrow{position:relative;height:44px;width:1600px;text-align:center;font-size:34px;letter-spacing:.08em}
-  .eyebrow span{position:absolute;left:0;right:0;transition:opacity .6s ease}
-  .eyebrow .mf{opacity:0;color:var(--dim)}
-  .wide .eyebrow .co{opacity:0}
-  .wide .eyebrow .mf{opacity:1}
-  .wide .col:not(:last-child){opacity:.35;transition:opacity .6s ease}
-  .declinecurve,.declinecap{opacity:0;transition:opacity .6s ease}
-  .wide .declinecurve,.wide .declinecap{opacity:1}
-  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:96px;width:1600px;align-items:end}
-  .col{height:430px;display:flex;flex-direction:column;justify-content:flex-end;gap:34px}
-  .cap{font-size:30px;line-height:1.35;color:var(--fg)}
+  /* ---- problem ---- */
+  .probwrap{width:1760px;display:flex;flex-direction:column;align-items:center;gap:60px}
+  .headline{font-size:56px;line-height:1.3;font-weight:600;text-align:center;max-width:1600px}
+  .headline em{font-style:normal;color:var(--amber)}
+  .probrow{display:flex;align-items:center;width:100%}
+  .outside{flex:0 0 460px;display:flex;align-items:center;gap:16px}
+  .aichip{border:2px solid var(--line);border-radius:14px;padding:16px 26px;
+    font-size:25px;color:var(--dim);letter-spacing:.06em;white-space:nowrap}
+  .blocked{flex:1;height:40px}
+  .probbox{flex:1}
+  .mini3{display:grid;grid-template-columns:repeat(3,1fr);gap:72px;align-items:end}
+  .mini{display:flex;flex-direction:column;justify-content:flex-end;gap:24px;height:330px}
+  .cap{font-size:27px;line-height:1.35;color:var(--fg)}
+  .fromcap{font-size:24px;color:var(--dim);letter-spacing:.06em}
 
   /* 100 years */
-  .stack{display:flex;align-items:flex-end;gap:5px;height:190px}
+  .stack{display:flex;align-items:flex-end;gap:5px;height:170px}
   .stack i{flex:1;background:linear-gradient(180deg,var(--blue),#1e3a6b);border-radius:3px 3px 0 0}
   .axis{height:1px;background:var(--line);position:relative}
   .axis span{position:absolute;top:-4px;width:1px;height:9px;background:var(--line)}
@@ -67,21 +68,19 @@
     letter-spacing:.14em;margin-top:12px}
 
   /* kaizen */
-  .kaizen{height:190px;display:grid;place-items:center}
-  .kaizen b{font-size:92px;letter-spacing:.06em;color:var(--teal);font-weight:600}
+  .kaizen{height:170px;display:grid;place-items:center}
+  .kaizen b{font-size:80px;letter-spacing:.06em;color:var(--teal);font-weight:600}
   .kaizen .ticks{display:flex;gap:7px;margin-top:22px;justify-content:center}
   .kaizen .ticks i{width:7px;height:7px;border-radius:50%;background:var(--teal);opacity:.45;
     animation:pulse 2.4s infinite}
   @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 
-  /* decline */
-  .people{height:190px;display:flex;align-items:flex-end}
-  .declinecurve{width:100%;height:62px}
+  .people{height:200px;display:flex;align-items:flex-end}
 
   /* ---- dots ---- */
   .dots{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:var(--gap);width:100%}
-  #dots-a{--cols:50;--gap:4px}
-  #dots-b{--cols:100;--gap:5px}
+  #dots-a{--cols:20;--gap:3px}
+  #dots-b{--cols:50;--gap:5px}
   .dots i{aspect-ratio:1;border-radius:50%;background:#2a3348;transition:background .5s ease,box-shadow .5s ease}
   .dots.lit i{background:var(--amber);box-shadow:0 0 9px rgba(255,176,32,.55)}
   .dots i.one{background:var(--amber);box-shadow:0 0 14px rgba(255,176,32,.9)}
@@ -115,11 +114,12 @@
   .avatar img{width:100%;height:100%;object-fit:cover}
   .pname{margin-top:30px;font-size:38px}
   .prole{margin-top:10px;font-size:22px;color:var(--dim);line-height:1.4}
+  .teamline{position:absolute;bottom:96px;left:0;right:0;text-align:center;
+    font-size:28px;color:var(--amber)}
+
   .disclaimer{position:absolute;right:40px;bottom:30px;font-size:16px;color:var(--dim);
     letter-spacing:.02em;opacity:0;transition:opacity .45s ease}
   .disclaimer.on{opacity:.8}
-  .teamline{position:absolute;bottom:96px;left:0;right:0;text-align:center;
-    font-size:28px;color:var(--amber)}
 
   /* ---- cut card ---- */
   .cut{text-align:center;color:var(--dim)}
@@ -153,44 +153,65 @@
     <div class="wordmark">SenpAI</div>
   </section>
 
-  <!-- 0:04 PROBLEM -->
+  <!-- 0:03 PROBLEM -->
   <section class="slide" data-slide="problem">
     <div class="probwrap">
-    <p class="eyebrow" data-beat="1"><span class="co">Toyota Motor Corporation</span><span class="mf" data-t="Across manufacturing|製造業全体で"></span></p>
-    <div class="cols">
-      <div class="col" data-beat="1">
-        <div class="stack" id="stack"></div>
-        <div>
-          <div class="axis" id="axis"></div>
-          <div class="span-label"><span data-t="100 years|100年"></span><span data-t="today|現在"></span></div>
-        </div>
-        <p class="cap" data-t="A hundred years of design knowledge|100年分の設計の知見"></p>
-      </div>
+      <h2 class="headline" data-beat="1"
+          data-t="A company's most valuable knowledge is the one thing it <em>can't let out</em>.|会社で一番価値のある知見ほど、<em>外に出せない</em>。"></h2>
 
-      <div class="col" data-beat="2">
-        <div class="kaizen">
-          <div style="text-align:center">
-            <b data-t="KAIZEN|KAIZEN"></b>
-            <div class="ticks"><i></i><i style="animation-delay:.3s"></i><i style="animation-delay:.6s"></i>
-              <i style="animation-delay:.9s"></i><i style="animation-delay:1.2s"></i></div>
+      <div class="probrow">
+        <div class="outside" data-beat="2">
+          <div class="aichip" data-t="Generic AI|汎用AI"></div>
+          <svg class="blocked" viewBox="0 0 300 40" preserveAspectRatio="none">
+            <defs>
+              <!-- userSpaceOnUse: a horizontal path has a zero-height bbox,
+                   and an objectBoundingBox gradient on one never renders -->
+              <linearGradient id="fadeout" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="0">
+                <stop offset="0"   stop-color="#8792a6" stop-opacity="1"/>
+                <stop offset=".55" stop-color="#8792a6" stop-opacity=".55"/>
+                <stop offset="1"   stop-color="#8792a6" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 20 H300" fill="none" stroke="url(#fadeout)" stroke-width="4" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <div class="boundary probbox" data-beat="1">
+          <div class="btag" data-t="Confidential — never leaves the company|社外秘 — 社外に出ない"></div>
+          <div class="mini3">
+            <div class="mini" data-beat="3">
+              <div class="stack" id="stack"></div>
+              <div>
+                <div class="axis" id="axis"></div>
+                <div class="span-label"><span data-t="100 years|100年"></span><span data-t="today|現在"></span></div>
+              </div>
+              <p class="cap" data-t="A hundred years of design|100年分の設計知見"></p>
+            </div>
+
+            <div class="mini" data-beat="3">
+              <div class="kaizen">
+                <div style="text-align:center">
+                  <b data-t="KAIZEN|KAIZEN"></b>
+                  <div class="ticks"><i></i><i style="animation-delay:.3s"></i><i style="animation-delay:.6s"></i>
+                    <i style="animation-delay:.9s"></i><i style="animation-delay:1.2s"></i></div>
+                </div>
+              </div>
+              <p class="cap" data-t="Kaizen, every day|毎日少しずつ良くする文化"></p>
+            </div>
+
+            <div class="mini" data-beat="3">
+              <div class="people">
+                <div class="dots" id="dots-a"></div>
+              </div>
+              <p class="cap" data-t="200,000 people|20万人分の経験"></p>
+              <p class="dotnote" data-t="1 dot &#8776; 1,000 people|1ドット &#8776; 1,000人"></p>
+            </div>
           </div>
         </div>
-        <p class="cap" data-t="A culture of making it better, every day|毎日少しずつ良くする文化"></p>
       </div>
 
-      <div class="col" data-beat="3">
-        <div class="people">
-          <div class="dots" id="dots-a"></div>
-        </div>
-        <svg class="declinecurve" viewBox="0 0 420 62" preserveAspectRatio="none">
-          <path d="M6 14 H240 C322 14 362 32 414 56" fill="none" stroke="var(--dim)"
-                stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M414 56 l-16 -10 M414 56 l-2 -18" fill="none" stroke="var(--dim)" stroke-width="2.5"/>
-        </svg>
-        <p class="cap"><span data-t="200,000 people in Japan|国内で20万人"></span><span class="declinecap" data-t=" — fewer every year| — 年々減っていく"></span></p>
-        <p class="dotnote" data-t="1 dot &#8776; 400 people|1ドット &#8776; 400人"></p>
-      </div>
-    </div>
+      <p class="fromcap" data-beat="3"
+         data-t="Toyota Motor Corporation|トヨタ自動車"></p>
     </div>
   </section>
 
@@ -233,7 +254,7 @@
       </div>
 
       <p class="punch" data-beat="2"
-         data-t="Not fewer people. <b>200,000 to the power of 200,000.</b>|人を減らすのではなく、<b>20万人を20万乗に。</b>"></p>
+         data-t="Nothing leaves. <b>And the whole company learns.</b>|知見は外に出ないまま、<b>会社全体が学ぶ。</b>"></p>
     </div>
   </section>
 
@@ -277,14 +298,14 @@
     <svg class="netbg-clone" id="netbg2" style="position:absolute;inset:0;opacity:.11" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg>
     <div class="center">
       <h1>Own Your Intelligence</h1>
-      <p class="tagline" data-t="The intelligence stays ours. The skeleton, everyone's.|中身は会社のもの。骨格は、みんなのもの。"></p>
+      <p class="tagline" data-t="200,000 to the power of 200,000.|20万人を、20万乗に。"></p>
     </div>
     <div class="wordmark">SenpAI</div>
   </section>
 
-  <p class="disclaimer" id="disclaimer" data-t="Independent project. Not affiliated with Toyota. Demo data is fictional.|独立プロジェクト。トヨタとは無関係。デモのデータは架空です。"></p>
-
 </div>
+
+<p class="disclaimer" id="disclaimer" data-t="Independent project. Not affiliated with Toyota. Demo data is fictional.|独立プロジェクト。トヨタとは無関係。デモのデータは架空です。"></p>
 
 <div id="hud">
   <span class="tc" id="hud-tc">0:00</span>
@@ -298,33 +319,30 @@ const STEPS = [
   { slide:'title',   beat:0, t:'0:00',
     en:'Own your intelligence.',
     ja:'Own your intelligence.' },
-  { slide:'problem', beat:1, t:'0:04',
-    en:"We're engineers at Toyota Motor Corporation. A hundred years of design knowledge,",
-    ja:'私たちはトヨタ自動車のエンジニアです。100年分の設計の知見、' },
-  { slide:'problem', beat:2, t:'0:09',
-    en:'a culture of kaizen,',
-    ja:'KAIZENの文化、' },
+  { slide:'problem', beat:1, t:'0:03',
+    en:"We're Toyota engineers. Our most valuable knowledge is the one thing we can't let out.",
+    ja:'私たちはトヨタのエンジニアです。一番価値のある知見ほど、社外秘で外に出せない。' },
+  { slide:'problem', beat:2, t:'0:08',
+    en:'The AI never sees it.',
+    ja:'だからAIに載らない。' },
   { slide:'problem', beat:3, t:'0:11',
-    en:'200,000 people in Japan.',
-    ja:'国内で20万人。' },
-  { slide:'problem', beat:4, t:'0:13',
-    en:'But across manufacturing, the people are getting fewer.',
-    ja:'でも製造業全体で、人は減っていきます。' },
+    en:'A hundred years of design, kaizen, 200,000 people — all locked inside.',
+    ja:'100年の設計知見も、KAIZENも、20万人の経験も、社内に閉じたまま。' },
   { slide:'loop',    beat:1, t:'0:16',
-    en:"Our answer isn't fewer people —",
-    ja:'私たちの答えは、人を減らすことではなく、' },
-  { slide:'loop',    beat:2, t:'0:20',
-    en:"it's 200,000, to the power of 200,000. One rejection, and the whole company learns.",
-    ja:'20万人を20万乗にすること。現場の却下が、そのまま会社の知能になる。' },
+    en:'Our answer: open-weight models, running inside the company. Nothing leaves.',
+    ja:'答えは、open-weightのモデルを社内に置くこと。知見は外に出ないまま、' },
+  { slide:'loop',    beat:2, t:'0:21',
+    en:'One engineer rejects a suggestion — and the whole company learns.',
+    ja:'一人の却下が、会社の知能になる。' },
   { slide:'cut',     beat:0, t:'0:25',
     en:'[ app capture — 0:25 to 1:12 ]',
     ja:'[ アプリの画面収録 — 0:25〜1:12 ]' },
   { slide:'team',    beat:1, t:'1:12',
     en:'There are three of us. Kitagawa and Suzuki work in that design room. Takabatake brings twenty years of running companies.',
     ja:'私たちは3人。北河と鈴木は、いまもその設計現場にいます。高畠は20年の経営経験。' },
-  { slide:'closing', beat:1, t:'1:21',
-    en:"One person's kaizen becomes the intelligence of 200,000. The intelligence stays ours. The skeleton, everyone's.",
-    ja:'一人のKAIZENが、20万人の知能になる。中身は会社のもの。骨格は、みんなのもの。' },
+  { slide:'closing', beat:1, t:'1:20',
+    en:'One rejection becomes the intelligence of 200,000 — 200,000, to the power of 200,000. And none of it ever leaves.',
+    ja:'一人の却下が、20万人の知能になる。20万人を、20万乗に。しかも、何ひとつ外には出ない。自分の知能を持つ会社へ。' },
 ];
 
 let i = 0, lang = 'en';
@@ -344,10 +362,10 @@ for (let k = 0; k <= 10; k++) {
 }
 for (const id of ['dots-a', 'dots-b']) {
   const host = document.getElementById(id);
-  for (let k = 0; k < 500; k++) host.appendChild(document.createElement('i'));
+  for (let k = 0; k < 200; k++) host.appendChild(document.createElement('i'));
 }
 // on the mechanism slide, one dot is the engineer who rejected
-document.getElementById('dots-b').children[212].classList.add('one');
+document.getElementById('dots-b').children[112].classList.add('one');
 // faint node net behind title / closing
 for (const id of ['netbg', 'netbg2']) {
   const svg = document.getElementById(id);
@@ -385,8 +403,6 @@ function render() {
   const loop = document.querySelector('[data-slide="loop"]');
   loop.querySelector('.boundary').classList.toggle('running', step.slide === 'loop');
   document.getElementById('dots-b').classList.toggle('lit', step.slide === 'loop' && step.beat >= 2);
-  // problem: widen from Toyota to manufacturing on the last beat
-  document.querySelector('[data-slide="problem"]').classList.toggle('wide', step.slide === 'problem' && step.beat >= 4);
   // disclaimer: from the first mention of Toyota to the end
   document.getElementById('disclaimer').classList.toggle('on', i >= 1);
 
