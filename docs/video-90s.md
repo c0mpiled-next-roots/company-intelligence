@@ -25,7 +25,7 @@ This is the narration that gets recorded.
 | 0:00–0:04 | ⓪ Title | Headline **Own Your Intelligence**<br>Small: **Open-weight models × Company Brain**<br>SenpAI logo at the bottom | Own your intelligence. (The last 1.5 s is silence plus a sound effect) |
 | 0:04–0:16 | ① Problem | "Toyota Motor Corporation" as text (no logo) → design knowledge piles up on a timeline that spans "100 years" → the word KAIZEN → a field of 200,000 dots → the view zooms out to "manufacturing" and a downward headcount line runs to the right | We're engineers at Toyota Motor Corporation. A hundred years of design knowledge, a culture of kaizen, 200,000 people in Japan. But across manufacturing, the people are getting fewer. |
 | 0:16–0:25 | ① How it works | One of the 200,000 dots lights up (a rejection) → loop diagram (rejection → ticket → Factory → Brain/Agent update) → after one lap, the whole dot field lights up | Our answer isn't fewer people — it's 200,000, to the power of 200,000. One rejection, and the whole company learns. |
-| 0:25–0:42 | ② Demo・CAD | Design screen. R5→R3 → the Brain node `FLG-2019-10` glows and a line extends to the warning banner → Reject → reason picker → #128 badge | R5 to R3. The AI stops him. The warning comes from the Company Brain — the company's own record of past failures. "This geometry cracked in 2019." Not a generic model. Its own history. But the engineer has a reason. Reject. "The regulation changed." Ticket 128. |
+| 0:25–0:42 | ② Demo・CAD | Design screen. R5→R3 → in the Brain, the `FLG-2019-10` node, the R5→R3 change node and the link between them glow; the warning card names FLG-2019-10 and ends with "— Quality Agent" → Reject → reason picker → #128 badge | R5 to R3. The AI stops him. The warning comes from the Company Brain — the company's own record of past failures. "This geometry cracked in 2019." Not a generic model. Its own history. But the engineer has a reason. Reject. "The regulation changed." Ticket 128. |
 | 0:42–1:01 | ② Demo・Factory | Factory screen. Steps 1→9. Three-way fan-out, red QA send-back, approval click | From here, a Software Factory we built in advance takes over. It researches the regulation, diffs it against the old version, decides what in the Brain and the Agents to update, and three Agents plan in parallel. Build. QA. If it fails, send it back. Then a human approves, and it deploys. |
 | 1:01–1:12 | ② Demo・Return | Design screen. A Brain node appears → Agent v1.1 → amber route → redo the change, new warning | Back in the workspace: a new node in the Brain, the regulation Agent at v1.1, a new path to the structures Agent. Try R3 again — the warning has changed. |
 | 1:12–1:21 | ③ Team | Three headshots with full names: **Masahiro Kitagawa**, **Takuya Suzuki**, **Yuji Takabatake**. Roles as text only (Kitagawa, Suzuki: "Design, Toyota Motor Corporation" / Takabatake: "20 years running companies"). No logos | There are three of us. Kitagawa and Suzuki work in that design room. Takabatake brings twenty years of running companies. |
@@ -38,7 +38,7 @@ This is the narration that gets recorded.
 | 0:00–0:04 | ⓪ タイトル | 大見出し **Own Your Intelligence**<br>小さく **Open-weight models × Company Brain**<br>最下部に SenpAI ロゴ | Own your intelligence.（残り1.5秒は無音＋効果音で余韻） |
 | 0:04–0:16 | ① 課題 | 「Toyota Motor Corporation」の文字(ロゴなし) → 「100年」の幅を持つタイムライン上に設計知見が積み上がる → KAIZEN の文字 → 20万人のドット群 → 画面が「製造業」へ引いて、右方向に人の減少の下向き線 | 私たちはトヨタ自動車のエンジニアです。100年分の設計の知見、KAIZENの文化、国内で20万人。でも製造業全体で、人は減っていきます。 |
 | 0:16–0:25 | ① 仕組み | 20万のドットのうち1つが光る(却下) → ループ図(却下 → チケット → Factory → Brain/Agent更新) → 1周してドット全体が光る | 私たちの答えは、人を減らすことではなく、20万人を20万乗にすること。現場の却下が、そのまま会社の知能になる。 |
-| 0:25–0:42 | ② デモ・CAD | 設計画面。R5→R3 → Brainの `FLG-2019-10` ノードが発光し、警告バナーへ線が伸びる → Reject → 理由選択 → #128バッジ | R5をR3へ。AIが止めます。根拠はCompany Brain、社内に蓄えた過去の不具合記録です。「この形状は2019年に割れている」。設計者の操作を見て、自社の失敗履歴から警告する。でも設計者には理由がある。Reject。「法規が変わった」。チケット#128。 |
+| 0:25–0:42 | ② デモ・CAD | 設計画面。R5→R3 → Brain の `FLG-2019-10` ノード、R5→R3 の変更ノード、その間の線が光る。警告カードは FLG-2019-10 に触れ、末尾に「— 品質保証Agent」 → Reject → 理由選択 → #128バッジ | R5をR3へ。AIが止めます。根拠はCompany Brain、社内に蓄えた過去の不具合記録です。「この形状は2019年に割れている」。設計者の操作を見て、自社の失敗履歴から警告する。でも設計者には理由がある。Reject。「法規が変わった」。チケット#128。 |
 | 0:42–1:01 | ② デモ・Factory | Factory画面。工程1→9。3並列のfan-out、QA差し戻しの赤、承認クリック | ここからは、事前に組んだSoftware Factoryが動きます。法規を調べ、旧版との差分を取り、Brain・Agentのどこを更新するか決め、3つのAgentが並列で計画する。実装、QA、落ちたら差し戻す。最後は人間の承認でDeploy。 |
 | 1:01–1:12 | ② デモ・戻り | 設計画面。Brainノード出現 → Agent v1.1 → アンバー経路 → 再操作で新しい警告 | 戻ると、Brainにノードが増え、法規認証Agentはv1.1、構造設計Agentへの経路ができている。もう一度R3にすると、警告が変わっています。 |
 | 1:12–1:21 | ③ チーム | 3人の顔写真とフルネーム(**Masahiro Kitagawa** / **Takuya Suzuki** / **Yuji Takabatake**)。肩書きはテキストのみ(北河・鈴木「トヨタ自動車 設計」／高畠「経営20年」)。ロゴは入れない | 私たちは3人。北河と鈴木は、いまもその設計現場にいます。高畠は20年の経営経験。 |
@@ -112,8 +112,9 @@ The point that "experts' know-how is confidential" moved from the opening to the
 
 ## Screen notes / 画面側のメモ
 
-- **Show where the warning comes from**: when the warning appears, make the `FLG-2019-10` node in the top-right Brain glow and draw a thin line from it to the warning banner. Sync it with the moment the narration says "Company Brain"
-- **Attribution**: put `Source: FLG-2019-10 / Quality Agent` in small text inside the warning banner. It echoes "Consensus of the Regulatory Agent and the Structural Agent" at 1:12 and reads as the same design idea
+- **Show where the warning comes from (as the app does it)**: when the warning appears, the app lights up the `FLG-2019-10` node, the R5→R3 change node and the link between them in the top-right Brain. There is no line from the Brain to the warning card; the video does not add one. Time the cut so the glowing nodes are in frame when the narration says "Company Brain"
+- **Attribution**: the warning card names FLG-2019-10 in its message and ends with "— Quality Agent". After the deploy, the new warning ends with "— Consensus of the Regulatory Agent and the Structural Agent" and the Brain lights up the UN-R100 revision node instead, so both warnings show their source the same way
+- **Factory step 1**: the narration keeps "It researches the regulation", matching the step name "Regulation research" on screen. In the app this step reads the attached revision notice; it does not search the web
 - **The Factory's 19 s**: steps 1–4 use a real LLM and are slow, so run them at 2–4× with a "fast-forward" caption. Only the QA send-back in step 6 and the approval click in step 8 run at normal speed (this is where trust peaks)
 - **Disclaimer captions**: `Independent project. Not affiliated with Toyota. Demo data is fictional.` small in a corner from 0:04 to the end, and "UN-R100 / revision is a demo assumption" added under it from 0:25 onward
 - **Sound effects**: on three moments — the ticket at 0:40, the QA send-back around 0:55, and the new warning at 1:09
@@ -121,8 +122,9 @@ The point that "experts' know-how is confidential" moved from the opening to the
 - **Title typesetting**: the `×` in the subtitle is a multiplication sign. `Open-weight models × Company Brain` is shown, not read
 - **Showing "to the power of 200,000"**: reuse the 200,000 dots from the Problem act in the How-it-works act: one lights up → the loop runs one lap → the whole field lights up. The screen should explain "multiplication, not addition" before the narration does
 
-> - **警告の根拠を画面で見せる**: 警告が出る瞬間に右上Brainの `FLG-2019-10` ノードを発光させ、そこから警告バナーへ細い線を伸ばす。ナレーションで「Company Brain」と言う瞬間に同期させる
-> - **帰属表示**: 警告バナー内に `出典: FLG-2019-10 / 品質保証Agent` を小さく入れる。1:12の「法規認証Agentと構造設計Agentの協議結果」と呼応し、同じ設計思想に見える
+> - **警告の根拠を画面で見せる(アプリの動きのまま)**: 警告が出ると、アプリは右上 Brain の `FLG-2019-10` ノード、R5→R3 の変更ノード、その間の線を光らせる。Brain から警告カードへの線はなく、動画でも足さない。ナレーションで「Company Brain」と言う瞬間に、光ったノードが画面に入るよう切る
+> - **帰属表示**: 警告カードは本文で FLG-2019-10 に触れ、末尾に「— 品質保証Agent」と出る。Deploy 後の新しい警告は末尾が「— 法規認証Agentと構造設計Agentの協議結果」になり、Brain では UN-R100 改定のノードが光る。2つの警告が同じ形で出所を示す
+> - **Factory の工程1**: ナレーションは "It researches the regulation" のまま。画面の工程名「Regulation research」と揃う。アプリのこの工程は添付の改定通知を読むもので、Web を検索するわけではない
 > - **Factoryの19秒**: 工程1〜4は実LLMで遅いので2〜4倍速＋「fast-forward」テロップ。工程6のQA差し戻しと工程8の承認クリックだけ等速(ここが信頼の山)
 > - **免責テロップ**: `Independent project. Not affiliated with Toyota. Demo data is fictional.` を0:04から最後まで画面隅に小さく表示し、0:25以降はその下に「UN-R100 ／ 改定内容はデモ用の想定」を足す
 > - **効果音**: 0:40のチケット発行、0:55前後のQA差し戻し、1:09の新しい警告 の3箇所に当てる
