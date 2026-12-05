@@ -13,14 +13,14 @@
 
 | 時間 | 幕 | 画面 | ナレーション |
 |---|---|---|---|
-| 0:00–0:04 | ⓪ タイトル | 大見出し **Own Your Intelligence**<br>小さく **Open-weight models × Company Brain**<br>最下部に SenpAI ロゴ | Own your intelligence.（残り1.5秒は無音＋効果音で余韻） |
-| 0:04–0:16 | ① 課題 | 「100年」の幅を持つタイムライン上に設計知見が積み上がる → KAIZEN の文字 → 20万人のドット群 → 右方向に人口減少の下向き線 | 私たちがいた自動車メーカーには、100年分の設計の知見と、KAIZENの文化があります。国内で20万人。でも2026年、世界は人が減る方向に向かっています。 |
-| 0:16–0:24 | ① 仕組み | 20万のドットのうち1つが光る(却下) → ループ図(却下 → チケット → Factory → Brain/Agent更新) → 1周してドット全体が光る | 私たちの答えは、人を減らすことではなく、20万人を20万乗にすること。現場の却下が、そのまま会社の知能になる。 |
-| 0:24–0:42 | ② デモ・CAD | 設計画面。R5→R3 → Brainの `FLG-2019-10` ノードが発光し、警告バナーへ線が伸びる → Reject → 理由選択 → #128バッジ | R5をR3へ。AIが止めます。根拠はCompany Brain、社内に蓄えた過去の不具合記録です。「この形状は2019年に割れている」。設計者の操作を見て、自社の失敗履歴から警告する。でも設計者には理由がある。Reject。「法規が変わった」。チケット#128。 |
+| 0:00–0:03 | ⓪ タイトル | 大見出し **Own Your Intelligence**<br>小さく **Open-weight models × Company Brain**<br>最下部に SenpAI ロゴ | Own your intelligence. |
+| 0:03–0:16 | ① 課題 | 破線の「社外秘」の箱。外から `AI` の矢印が当たって弾かれる → 箱の中で 100年のタイムライン・KAIZEN・20万人のドットが順に点く。小さく「私たちがいた自動車メーカー」 | 会社で一番価値のある知見ほど、社外秘で外に出せない。だからAIには載らない。100年分の設計知見も、KAIZENも、20万人の経験も、ぜんぶ社内に閉じたままです。 |
+| 0:16–0:25 | ① 仕組み | 課題幕と**同じ破線の箱**。今度は中にループ図(却下 → チケット → Factory → Brain/Agent更新)が回る → 1つ光ったドットから全体が光る。箱は最後まで閉じたまま | 答えは、open-weightのモデルを社内に置くこと。知見は外に出ないまま、一人の却下が、会社の知能になる。 |
+| 0:25–0:42 | ② デモ・CAD | 設計画面。R5→R3 → Brainの `FLG-2019-10` ノードが発光し、警告バナーへ線が伸びる → Reject → 理由選択 → #128バッジ | R5をR3へ。AIが止めます。根拠はCompany Brain、社内に蓄えた過去の不具合記録です。「この形状は2019年に割れている」。設計者の操作を見て、自社の失敗履歴から警告する。でも設計者には理由がある。Reject。「法規が変わった」。チケット#128。 |
 | 0:42–1:01 | ② デモ・Factory | Factory画面。工程1→9。3並列のfan-out、QA差し戻しの赤、承認クリック | ここからは、事前に組んだSoftware Factoryが動きます。法規を調べ、旧版との差分を取り、Brain・Agentのどこを更新するか決め、3つのAgentが並列で計画する。実装、QA、落ちたら差し戻す。最後は人間の承認でDeploy。 |
 | 1:01–1:12 | ② デモ・戻り | 設計画面。Brainノード出現 → Agent v1.1 → アンバー経路 → 再操作で新しい警告 | 戻ると、Brainにノードが増え、法規認証Agentはv1.1、構造設計Agentへの経路ができている。もう一度R3にすると、警告が変わっています。 |
-| 1:12–1:21 | ③ チーム | 3人の顔写真。肩書きはテキストのみ(北河・鈴木「大手自動車メーカー 設計」／高畠「経営20年」)。ロゴは入れない | 私たちは3人。北河と鈴木は、その設計現場そのものにいました。高畠は20年の経営経験。 |
-| 1:21–1:30 | ③ 締め | Brain/Agentのクローズアップ → **Own Your Intelligence** 再掲 | 一人のKAIZENが、20万人の知能になる。社外秘のまま、会社が自分のintelligenceを持つ。 |
+| 1:12–1:20 | ③ チーム | 3人の顔写真。肩書きはテキストのみ(北河・鈴木「大手自動車メーカー 設計」／高畠「経営20年」)。ロゴは入れない | 私たちは3人。北河と鈴木は、その設計現場そのものにいました。高畠は20年の経営経験。 |
+| 1:20–1:30 | ③ 締め | 破線の箱がもう一度出て、中のBrain/Agentが育つ → **Own Your Intelligence** 再掲 | 一人の却下が、20万人の知能になる。20万人を、20万乗に。しかも、何ひとつ外には出ない。自分の知能を持つ会社へ。 |
 
 ## English narration
 
@@ -28,33 +28,45 @@
 
 | Time | Act | Narration |
 |---|---|---|
-| 0:00–0:04 | ⓪ Title | Own your intelligence. |
-| 0:04–0:16 | ① Problem | At the automaker we came from: a hundred years of design knowledge, and a culture of kaizen. 200,000 people in Japan. But in 2026, the world is heading toward fewer people. |
-| 0:16–0:25 | ① How it works | Our answer isn't fewer people — it's 200,000, to the power of 200,000. One rejection, and the whole company learns. |
+| 0:00–0:03 | ⓪ Title | Own your intelligence. |
+| 0:03–0:16 | ① Problem | A company's most valuable knowledge is the one thing it can't let out. So the AI never sees it. A hundred years of design, kaizen, 200,000 people — all locked inside. |
+| 0:16–0:25 | ① How it works | Our answer: open-weight models, running inside the company. Nothing leaves. One engineer rejects a suggestion — and the whole company learns. |
 | 0:25–0:42 | ② Demo・CAD | R5 to R3. The AI stops him. The warning comes from the Company Brain — the company's own record of past failures. "This geometry cracked in 2019." Not a generic model. Its own history. But the engineer has a reason. Reject. "The regulation changed." Ticket 128. |
 | 0:42–1:01 | ② Demo・Factory | From here, a Software Factory we built in advance takes over. It researches the regulation, diffs it against the old version, decides what in the Brain and the Agents to update, and three Agents plan in parallel. Build. QA. If it fails, send it back. Then a human approves, and it deploys. |
 | 1:01–1:12 | ② Demo・Return | Back in the workspace: a new node in the Brain, the regulation Agent at v1.1, a new path to the structures Agent. Try R3 again — the warning has changed. |
-| 1:12–1:21 | ③ Team | There are three of us. Kitagawa and Suzuki lived in that design room. Takabatake brings twenty years of running companies. |
-| 1:21–1:30 | ③ Closing | One person's kaizen becomes the intelligence of 200,000. Confidential, and still growing. A company that owns its own intelligence. |
+| 1:12–1:20 | ③ Team | There are three of us. Kitagawa and Suzuki lived in that design room. Takabatake brings twenty years of running companies. |
+| 1:20–1:30 | ③ Closing | One rejection becomes the intelligence of 200,000 — 200,000, to the power of 200,000. And none of it ever leaves. |
 
 ### 英語版の注意点
 
-- 全体224ワード、約2.5ワード/秒。英語のナレーションはこれが聞き取れる上限で、これ以上詰めると早口に聞こえる
-- **幕の区切りが日本語版と1秒ずれる**。`200,000 to the power of 200,000` は数字を2回読むため8秒に収まらないので、仕組み幕を 0:16–0:25 に延ばし、CAD幕を 0:25 開始にした。この一文がピッチの要なので、ここは削らず尺を回す
+- 約2.5ワード/秒。英語のナレーションはこれが聞き取れる上限で、これ以上詰めると早口に聞こえる
+- **日本語版と英語版で幕の区切りは同じ**。以前は `200,000 to the power of 200,000` が収まらず1秒ずれていたが、この一文を締め幕に移したのでずれは解消した
 - `200,000` は "two hundred thousand" と読む。"two-hundred K" のような省略はしない
-- 最も詰まっているのは課題幕(33ワード/12秒)。巻いたら `in Japan` を落とす
+- 課題幕の `the one thing it can't let out` が主張。ここだけは間を取って、他を巻いてでも立てる
+- 英語の課題幕には「私たちがいた自動車メーカー」に当たる一人称が入らない(32ワードに収まらない)。**当事者性は画面のキャプションで担保する**。巻きが出たら `We came from one —` を入れてもよい
 - 人名のローマ字表記 (Kitagawa / Suzuki / Takabatake) は本人確認が必要
 - 日本語版を直したら、英語版も必ず同じコミットで直す。片方だけ更新すると収録時にどちらが正か分からなくなる
 
 ## 物語の軸
 
-一般論の「大企業はAIに知見を載せられない」ではなく、**自分たちがいた現場を土台に語る**。
+主張は1つ。**会社で一番価値のある知見ほど外に出せない。だからAIに載らない。** 残りはすべてこの補強。
 
-- **100年**: 100年続く自動車メーカーの設計の知見が、Brain の中身
-- **KAIZEN**: 現場の一人ひとりが毎日少しずつ良くする文化。設計者の Reject がチケットになり会社の知能が更新される SenpAI の流れは、KAIZEN をAIの時代に持ち込んだもの
-- **20万人を20万乗に**: 2026年、世界は人が減る方向に向かうが、いまは過渡期。人を減らすのではなく、一人の判断が全員の知能になることで、足し算ではなく掛け算で効く
+- **社外秘(主張)**: 価値と秘匿性は比例する。価値があるから外に出せず、外に出せないからAIが触れない。この矛盾が大企業でAIが本気で効かない理由
+- **100年 / KAIZEN / 20万人(裏付け)**: 「その知見とは具体的に何か」を3つで示すだけの役割。語りの主役にはしない。100年分の設計知見、毎日少しずつ良くする文化、20万人分の経験 — いずれも箱の中にある
+- **open-weightを社内に置く(答え)**: 知見を外に出すのではなく、モデルを中に入れる。箱は閉じたまま、中で知能が育つ
+- **20万人を20万乗に(締め)**: 一人の判断が全員の知能になる。足し算ではなく掛け算
 
-「熟練者の知見は社外秘」という論点は冒頭から締めに移した。冒頭12秒に両方は入らないため、課題幕は100年・KAIZEN・20万人に絞り、社外秘は結論として置く。
+### 破線の箱を通し記号にする
+
+課題幕・仕組み幕・締め幕で**同じ破線の「社外秘」の箱**を出す。
+
+1. 課題幕: 箱は壁。外からAIの矢印が当たって弾かれる
+2. 仕組み幕: 同じ箱の**中**でループが回る。箱は閉じたまま
+3. 締め幕: 箱の中のBrain/Agentが育っている
+
+同じ図形の意味が「壁 → 器」に反転するのが、このピッチの構造そのもの。90秒で論理を言い切る余裕はないので、図形の再利用で担保する。
+
+人口減少(2026年に人が減る)の論点は落とした。社外秘の話と並べると主張が2つになり、13秒ではどちらも立たない。
 
 ### 社名・ロゴの扱い
 
@@ -66,20 +78,24 @@
 
 ## 時間配分の考え方
 
-- 全体約535字、約6.3字/秒。巻いたら仕組み幕の「私たちの答えは」を削る
-- デモは48秒(CAD 18s / Factory 19s / 戻り 11s)。CAD幕を厚めにしているのは、警告がCompany Brain由来だと見せる時間が必要なため
-- タイトルは0:04で切り上げ、1:21の締めで再掲してサンドイッチにする。90秒でも主張が1つに見える
+- 約6.3字/秒。巻いたら締め幕の「自分の知能を持つ会社へ」を削る
+- デモは47秒(CAD 17s / Factory 19s / 戻り 11s)
+- **課題幕を13秒に増やした**。主張を置く幕なので、タイトルを1秒・チーム幕を1秒削ってここに回している。タイトルは3語しかなく、チーム幕は名前3つなので、どちらも削っても痩せない
+- **締め幕を10秒に増やした**。`200,000 to the power of 200,000` を仕組み幕から移したため
+- タイトルは0:03で切り上げ、1:20の締めで再掲してサンドイッチにする。90秒でも主張が1つに見える
 
 ## 画面側のメモ
 
 - **警告の根拠を画面で見せる**: 警告が出る瞬間に右上Brainの `FLG-2019-10` ノードを発光させ、そこから警告バナーへ細い線を伸ばす。ナレーションで「Company Brain」と言う瞬間に同期させる
 - **帰属表示**: 警告バナー内に `出典: FLG-2019-10 / 品質保証Agent` を小さく入れる。1:12の「法規認証Agentと構造設計Agentの協議結果」と呼応し、同じ設計思想に見える
 - **Factoryの19秒**: 工程1〜4は実LLMで遅いので2〜4倍速＋「fast-forward」テロップ。工程6のQA差し戻しと工程8の承認クリックだけ等速(ここが信頼の山)
-- **免責テロップ**: 「UN-R100 ／ 改定内容はデモ用の想定」を0:24以降の画面隅に小さく常時表示
+- **免責テロップ**: 「UN-R100 ／ 改定内容はデモ用の想定」を0:25以降の画面隅に小さく常時表示
 - **効果音**: 0:40のチケット発行、0:55前後のQA差し戻し、1:09の新しい警告 の3箇所に当てる
-- **チーム幕**: 9秒しかないので顔写真は静止画で置き、ナレーションだけで流す
+- **チーム幕**: 8秒しかないので顔写真は静止画で置き、ナレーションだけで流す
 - **タイトルの組み**: サブタイトルの `×` は乗算記号。`Open-weight models × Company Brain` は読まずに見せるだけにする
+- **弾かれるAI**: 課題幕で箱の外から当たる矢印は、跳ね返るのではなく**境界で消す**。跳ね返りはAIが攻撃側に見える。消えるだけなら「届かない」が伝わる
 - **20万乗の見せ方**: 課題幕で置いた20万のドットを仕組み幕でそのまま使い、1つ光る → ループを1周 → 全体が光る、という順にする。「足し算ではなく掛け算」をナレーションより先に画面で理解させる
+- **当事者性のキャプション**: 課題幕の箱の下に小さく「私たちがいた自動車メーカー / the automaker we came from」。英語ナレーションに一人称が入らない分をここで埋める
 
 ## 未確定事項
 
