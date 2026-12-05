@@ -1,5 +1,5 @@
-// Reads the "English narration" table of docs/video-90s.md and turns it into acts and caption chunks.
-// 台本 docs/video-90s.md の「English narration」の表を読み、幕と字幕の単位に分ける。
+// Reads the English narration table of docs/video-90s.md and turns it into acts and caption chunks.
+// 台本 docs/video-90s.md の英語の原稿の表を読み、幕と字幕の単位に分ける。
 // The script is never edited from here: change the doc and rebuild.
 import { readFileSync } from 'node:fs';
 
@@ -20,20 +20,35 @@ const toSec = (mmss) => {
   return m * 60 + s;
 };
 
-/** @returns {{key:string, label:string, start:number, end:number, text:string}[]} */
+/**
+ * The narration table is the first Markdown table whose header has Time, Act and Narration columns
+ * (the English one; the Japanese table's header is in Japanese). Other columns, such as Screen, are ignored.
+ * A trailing "(...)" in a narration cell is a stage direction and is not read.
+ * @returns {{key:string, label:string, start:number, end:number, text:string}[]}
+ */
 export function readActs(docPath) {
   const md = readFileSync(docPath, 'utf8');
-  const section = md.split(/^## English narration\s*$/m)[1];
-  if (!section) throw new Error(`No "## English narration" section in ${docPath}`);
+  const cells = (line) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+  const lines = md.split('\n');
+  const head = lines.findIndex((l) => {
+    if (!l.trim().startsWith('|')) return false;
+    const h = cells(l).map((c) => c.toLowerCase());
+    return h.includes('time') && h.includes('act') && h.includes('narration');
+  });
+  if (head < 0) throw new Error(`No table with Time / Act / Narration columns in ${docPath}`);
+  const h = cells(lines[head]).map((c) => c.toLowerCase());
+  const [iTime, iAct, iText] = ['time', 'act', 'narration'].map((k) => h.indexOf(k));
   const rows = [];
-  for (const line of section.split('\n')) {
-    if (line.startsWith('## ') || line.startsWith('### ')) break;
-    const m = line.match(/^\|\s*(\d+:\d{2})\s*[–-]\s*(\d+:\d{2})\s*\|\s*([^|]+?)\s*\|\s*(.+?)\s*\|\s*$/);
-    if (m) rows.push({ start: toSec(m[1]), end: toSec(m[2]), label: m[3], text: m[4] });
+  for (const line of lines.slice(head + 2)) {
+    if (!line.trim().startsWith('|')) break;
+    const c = cells(line);
+    const m = c[iTime].match(/^(\d+:\d{2})\s*[–-]\s*(\d+:\d{2})$/);
+    if (!m) continue;
+    rows.push({ start: toSec(m[1]), end: toSec(m[2]), label: c[iAct], text: c[iText].replace(/\s*\([^)]*\)\s*$/, '') });
   }
   return ACT_KEYS.map(([key, re]) => {
     const row = rows.find((r) => re.test(r.label));
-    if (!row) throw new Error(`Act "${key}" not found in the English narration table`);
+    if (!row) throw new Error(`Act "${key}" not found in the narration table of ${docPath}`);
     return { key, ...row };
   });
 }
