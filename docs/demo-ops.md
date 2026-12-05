@@ -56,7 +56,7 @@ A reload mid-demo resumes the same scene (state is kept in sessionStorage).
 
 1. Environment variables of the Vercel project (Production and Preview)
    - `OPENAI_API_KEY`: OpenAI API key
-   - `DEMO_LIVE_TOKEN`: passphrase. If empty, every request is rejected (always RECORDED)
+   - `DEMO_LIVE_TOKEN`: passphrase of at least 16 characters (e.g. `openssl rand -hex 16`). If empty or shorter, every request is rejected (always RECORDED)
    - `OPENAI_MODEL` (optional): defaults to `gpt-6.1-terra`
 2. Before the demo, open `https://<production URL>/#live=<passphrase>` and confirm the header shows **LIVE**
 3. Do one full run and confirm steps 1–4 fill with LIVE output and finish within 60 seconds in total
@@ -64,7 +64,7 @@ A reload mid-demo resumes the same scene (state is kept in sessionStorage).
 
 > 1. Vercel のプロジェクトの環境変数(Production と Preview)
 >    - `OPENAI_API_KEY`: OpenAI の API キー
->    - `DEMO_LIVE_TOKEN`: 合言葉。空のままだと、すべてのリクエストを拒否する(常に RECORDED)
+>    - `DEMO_LIVE_TOKEN`: 16文字以上の合言葉(例: `openssl rand -hex 16`)。空か短いと、すべてのリクエストを拒否する(常に RECORDED)
 >    - `OPENAI_MODEL`(任意): 既定は `gpt-6.1-terra`
 > 2. デモの前に `https://<本番URL>/#live=<合言葉>` を開き、ヘッダーが **LIVE** になることを確かめる
 > 3. 1回通しで流し、工程1〜4が LIVE で埋まり、合計 60 秒以内に終わることを確かめる
