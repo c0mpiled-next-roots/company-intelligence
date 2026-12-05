@@ -30,7 +30,7 @@ This is the narration that gets recorded.
 | 0:25–0:42 | ② Demo・CAD | Design screen. R5→R3 → in the Brain, the `FLG-2019-10` node, the R5→R3 change node and the link between them glow; the warning card names FLG-2019-10 and ends with "— Quality Agent" → Reject → reason picker → #128 badge | R5 to R3. The AI stops him. The warning comes from the Company Brain — our own record of past failures. "This geometry cracked in 2019." But he has a reason. Reject. "The regulation changed." Ticket 128. |
 | 0:42–1:01 | ② Demo・Factory | Factory screen. Steps 1→9. Three-way fan-out, red QA send-back, approval click | Now a Software Factory we built takes over. It researches the regulation, diffs it against the old version, decides what to update, and three Agents plan in parallel. Build. QA. If it fails, send it back. Then a human approves, and it deploys. |
 | 1:01–1:12 | ② Demo・Return | Design screen. A Brain node appears → Agent v1.1 → amber route → redo the change, new warning | Back in the workspace: a new Brain node, the regulation Agent at v1.1, a new route. Try R3 again — the warning has changed. |
-| 1:12–1:20 | ③ Team | Three headshots with full names: **Masahiro Kitagawa**, **Takuya Suzuki**, **Yuji Takabatake**. Roles as text only (Kitagawa, Suzuki: "Design, major automaker" / Takabatake: "Software engineer, 20 years"). No logos | There are three of us. Kitagawa and Suzuki work in that design room. Takabatake brings twenty years as a software engineer. |
+| 1:12–1:20 | ③ Team | Three headshots with full names: **Masahiro Kitagawa**, **Takuya Suzuki**, **Yuji Takabatake**. Roles as text only (Kitagawa, Suzuki: "Design, major automaker" / Takabatake: "Software engineer, 20 years"). No logos | We're three. Kitagawa and Suzuki work in that design room. Takabatake brings twenty years as a software engineer. |
 | 1:20–1:30 | ③ Closing | The dashed box appears once more, and the Brain/Agents inside it grow → **Own Your Intelligence** again | One rejection becomes the intelligence of 200,000 — 200,000, to the power of 200,000. And none of it ever leaves. |
 
 ### Japanese version (for checking intent) / 日本語版(意図確認用)
@@ -52,7 +52,7 @@ This is the narration that gets recorded.
 - **The Japanese and English versions share the same act boundaries.** `200,000 to the power of 200,000` used to overflow the How-it-works act; it now sits in the Closing act, so the acts line up
 - Read `200,000` as "two hundred thousand". Do not shorten it to "two-hundred K"
 - The claim is `the one thing we can't let out` in the Problem act. Give it a pause, even if other lines have to be tightened
-- Read slowly (about 130 words/min), every act fits except the Team act, which is right at its limit. If it runs long there, change `There are three of us.` to `We're three.` The cuts already made for a slow read: `of design` (Problem), `One engineer rejects a suggestion` (How it works), `Not a generic model. Its own history.` (CAD), `in advance` and `in the Brain and the Agents` (Factory), and the route's target (Return)
+- Read slowly (about 130 words/min), every act fits. The cuts made for a slow read: `of design` (Problem), `One engineer rejects a suggestion` (How it works), `Not a generic model. Its own history.` (CAD), `in advance` and `in the Brain and the Agents` (Factory), the route's target (Return), and `There are three of us.` → `We're three.` (Team)
 - Names: the screen shows full names, given name first (Masahiro Kitagawa / Takuya Suzuki / Yuji Takabatake), so judges can look them up. The narration uses family names only
 - When the narration changes, change English and Japanese in the same commit. If only one side is updated, nobody can tell which is correct at recording time
 
@@ -60,7 +60,7 @@ This is the narration that gets recorded.
 > - **日本語版と英語版で幕の区切りは同じ**。以前は `200,000 to the power of 200,000` が仕組み幕に収まらなかったが、この一文を締め幕に移したのでずれは解消した
 > - `200,000` は "two hundred thousand" と読む。"two-hundred K" のような省略はしない
 > - 課題幕の `the one thing we can't let out` が主張。ここだけは間を取って、他を巻いてでも立てる
-> - ゆっくり(約130ワード/分)読むと、チーム幕以外はすべて尺に収まる。チーム幕はぎりぎりなので、あふれたら `There are three of us.` を `We're three.` にする。ゆっくり読むためにすでに削ったもの: `of design`(課題)、`One engineer rejects a suggestion`(仕組み)、`Not a generic model. Its own history.`(CAD)、`in advance` と `in the Brain and the Agents`(Factory)、経路の行き先(戻り)
+> - ゆっくり(約130ワード/分)読んでも、すべての幕が尺に収まる。ゆっくり読むために削ったもの: `of design`(課題)、`One engineer rejects a suggestion`(仕組み)、`Not a generic model. Its own history.`(CAD)、`in advance` と `in the Brain and the Agents`(Factory)、経路の行き先(戻り)、`There are three of us.` → `We're three.`(チーム)
 > - 人名: 画面は名・姓の順のフルネーム(Masahiro Kitagawa / Takuya Suzuki / Yuji Takabatake)にし、審査員が後で調べられるようにする。ナレーションは名字だけ
 > - ナレーションを直したら、英語版と日本語版を必ず同じコミットで直す。片方だけ更新すると収録時にどちらが正か分からなくなる
 
