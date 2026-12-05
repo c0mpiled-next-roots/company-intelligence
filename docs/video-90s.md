@@ -29,7 +29,7 @@ This is the narration that gets recorded.
 | 0:42–1:01 | ② Demo・Factory | Factory screen. Steps 1→9. Three-way fan-out, red QA send-back, approval click | From here, a Software Factory we built in advance takes over. It researches the regulation, diffs it against the old version, decides what in the Brain and the Agents to update, and three Agents plan in parallel. Build. QA. If it fails, send it back. Then a human approves, and it deploys. |
 | 1:01–1:12 | ② Demo・Return | Design screen. A Brain node appears → Agent v1.1 → amber route → redo the change, new warning | Back in the workspace: a new node in the Brain, the regulation Agent at v1.1, a new path to the structures Agent. Try R3 again — the warning has changed. |
 | 1:12–1:21 | ③ Team | Three headshots. Roles as text only (Kitagawa, Suzuki: "Design, Toyota Motor Corporation" / Takabatake: "20 years running companies"). No logos | There are three of us. Kitagawa and Suzuki work in that design room. Takabatake brings twenty years of running companies. |
-| 1:21–1:30 | ③ Closing | Close-up of the Brain/Agents → the contents (node labels, Brain links, routes between Agents) get locked, leaving only the department islands and Agent role types → only those types are copied sideways and, inside another company's silhouette, start growing different routes in different colors → **Own Your Intelligence** again | One person's kaizen becomes the intelligence of 200,000. Confidential, and still growing. A company that owns its own intelligence. |
+| 1:21–1:30 | ③ Closing | Close-up of the Brain/Agents → the contents (node labels, Brain links, routes between Agents) get locked, leaving only the department islands and Agent role types → only those types are copied sideways and, inside another company's silhouette, start growing different routes in different colors → **Own Your Intelligence** again | One person's kaizen becomes the intelligence of 200,000. The intelligence stays ours. The skeleton, everyone's. |
 
 ### Japanese version (for checking intent) / 日本語版(意図確認用)
 
@@ -49,6 +49,7 @@ This is the narration that gets recorded.
 - 224 words in total, about 2.5 words/s. This is the upper limit for clear English narration; any denser sounds rushed
 - **Act boundaries are 1 s off from the original Japanese timing.** `200,000 to the power of 200,000` reads the number twice and does not fit in 8 s, so the How-it-works act runs 0:16–0:25 and the CAD act starts at 0:25. This sentence is the core of the pitch, so the time comes from elsewhere instead of cutting it
 - Read `200,000` as "two hundred thousand". Do not shorten it to "two-hundred K"
+- The closing ends on `The skeleton, everyone's.` and the on-screen **Own Your Intelligence** says the rest. "A company that owns its own intelligence" was dropped: it did not fit in 9 s and the Japanese has no such line. "Intelligence" in `The intelligence stays ours` is the RFS's own word; leave a short pause after it
 - The densest act is the Problem act (30 words / 12 s). If it runs long, drop `in Japan`
 - Romanized names (Kitagawa / Suzuki / Takabatake) need to be confirmed with each person
 - When the narration changes, change English and Japanese in the same commit. If only one side is updated, nobody can tell which is correct at recording time
@@ -56,6 +57,7 @@ This is the narration that gets recorded.
 > - 全体224ワード、約2.5ワード/秒。英語のナレーションはこれが聞き取れる上限で、これ以上詰めると早口に聞こえる
 > - **幕の区切りが元の日本語の尺から1秒ずれる**。`200,000 to the power of 200,000` は数字を2回読むため8秒に収まらないので、仕組み幕を 0:16–0:25 に延ばし、CAD幕を 0:25 開始にした。この一文がピッチの要なので、ここは削らず尺を回す
 > - `200,000` は "two hundred thousand" と読む。"two-hundred K" のような省略はしない
+> - 締めは `The skeleton, everyone's.` で終え、残りは画面の **Own Your Intelligence** に任せる。"A company that owns its own intelligence" は9秒に入らず日本語にもない文なので削った。`The intelligence stays ours` の intelligence は RFS の言葉。言ったあとに短い間を置く
 > - 最も詰まっているのは課題幕(30ワード/12秒)。巻いたら `in Japan` を落とす
 > - 人名のローマ字表記 (Kitagawa / Suzuki / Takabatake) は本人確認が必要
 > - ナレーションを直したら、英語版と日本語版を必ず同じコミットで直す。片方だけ更新すると収録時にどちらが正か分からなくなる
@@ -131,9 +133,7 @@ The point that "experts' know-how is confidential" moved from the opening to the
 ## Open items / 未確定事項
 
 - **Romanized names**: Kitagawa / Suzuki / Takabatake are guesses. Each person needs to confirm
-- **English closing**: the Japanese closing changed to 「中身は会社のもの。骨格は、みんなのもの。」, but the English closing is still `Confidential, and still growing.` and the two don't match. Proposal: `The data stays ours. The skeleton can be everyone's.`
 - **Source for "200,000 people in Japan"**: the figure is public, and the wording stays "in Japan". Add the source (which report, which scope) before the video is submitted
 
 > - **人名のローマ字表記**: Kitagawa / Suzuki / Takabatake は推定。本人確認が必要
-> - **締めの英語ナレーション**: 日本語の締めは「中身は会社のもの。骨格は、みんなのもの。」に変わったが、英語の締めは `Confidential, and still growing.` のままで揃っていない。案: `The data stays ours. The skeleton can be everyone's.`
 > - **「国内で20万人」の出典**: 公開情報の数字で、言い方は「国内で」のまま。提出までに出典(どの資料の、どの範囲の数字か)を書き足す
