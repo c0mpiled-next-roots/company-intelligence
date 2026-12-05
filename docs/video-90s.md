@@ -159,7 +159,5 @@ The population-decline point was dropped. Next to the confidentiality point it m
 ## Open items / 未確定事項
 
 - **Source for "200,000 people"**: the figure is public. Add the source (which report, which scope) before the video is submitted
-- **The editable PPTX**: `slides/senpai-90s.pptx` was made before Toyota was named. Its Problem caption still says "the automaker we came from", its Team roles say "major automaker", and its team names are family names only. Update it to match the HTML slides before using it
 
 > - **「20万人」の出典**: 公開情報の数字。提出までに出典(どの資料の、どの範囲の数字か)を書き足す
-> - **編集用の PPTX**: `slides/senpai-90s.pptx` はトヨタを名乗る前に作られている。課題幕のキャプションが「the automaker we came from / 私たちがいた自動車メーカー」、チーム幕の肩書きが「major automaker」のままで、名前も名字だけ。使う前に HTML 版のスライドに合わせて直す
