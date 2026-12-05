@@ -353,12 +353,12 @@ When the operation is repeated, the signal flows along the new route, and then t
 
 - Put a "key → { ja, en }" dictionary in `i18n/` and look it up with `useT()`. Fixed data (node names, Agent names, warning text) is also held as `{ ja, en }`.
 - LLM steps generate in the language current at that moment. Recorded outputs have both Japanese and English.
-- The language is changed with `?lang=en` or the on-screen toggle button. The state is kept as is when switching.
+- The screen opens in English by default and shows one language at a time. The language is changed with `?lang=ja` / `?lang=en` or the on-screen toggle button. The state is kept as is when switching.
 - Disable language switching during `factoryRunning`. LIVE outputs stay in the language they were generated in, so switching midway would mix two languages in the log.
 
 > - `i18n/` に「キー → { ja, en }」の辞書を置き、`useT()` で引く。固定データ(ノード名・Agent名・警告文)も `{ ja, en }` で持つ。
 > - LLM の工程は、その時点の言語で生成する。録画済み出力は日英の両方を持つ。
-> - 言語は `?lang=en` か画面の切替ボタンで変える。切り替えても状態はそのまま。
+> - 画面は既定で英語で開き、表示するのはどちらか一方の言語だけ。言語は `?lang=ja` / `?lang=en` か画面の切替ボタンで変える。切り替えても状態はそのまま。
 > - `factoryRunning` の間は言語の切替を無効にする。LIVE の出力は生成した時点の言語で残るので、途中で切り替えるとログに2言語が混ざるため。
 
 ### Constraints for running offline / オフラインで動かすための制約
