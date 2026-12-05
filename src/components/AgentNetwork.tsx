@@ -51,6 +51,13 @@ export function AgentNetwork({ data, animateUpdate, consulting, compact, active 
       {depts.map((d) => (
         <g key={d.id} className={`island d-${d.id}`}>
           <circle cx={d.cx} cy={d.cy} r={d.r} />
+          <g className="island-orbit" style={{ transformOrigin: `${d.cx}px ${d.cy}px` }} aria-hidden="true">
+            <circle className="island-ticks" cx={d.cx} cy={d.cy} r={d.r + 5} />
+            <path
+              className="island-arc"
+              d={`M ${d.cx + d.r + 9} ${d.cy} A ${d.r + 9} ${d.r + 9} 0 0 1 ${d.cx} ${d.cy + d.r + 9}`}
+            />
+          </g>
           <text x={d.cx} y={d.cy - d.r + 14} textAnchor="middle">
             {l(d.label)}
           </text>
@@ -64,6 +71,7 @@ export function AgentNetwork({ data, animateUpdate, consulting, compact, active 
           return (
             <g key={key} className={`route${r.added ? ' is-added' : ''}`} data-testid={r.added ? 'route-added' : undefined}>
               <path className="route-line" d={d} pathLength={100} />
+              {!r.added && <path className="route-pulse" d={d} pathLength={100} aria-hidden="true" />}
               {r.added && (
                 <>
                   <path className="route-flow" d={d} pathLength={100} />
@@ -93,6 +101,7 @@ export function AgentNetwork({ data, animateUpdate, consulting, compact, active 
           data-testid={`agent-${a.id}`}
         >
           <circle className="halo" r={26} fill="url(#neuron-glow)" />
+          <circle className="orbit" r={compact ? 16 : 19} aria-hidden="true" />
           <circle className="core" r={compact ? 11 : 13} />
           <text className="agent-label" y={compact ? 24 : 28} textAnchor="middle">
             {l(a.label)}

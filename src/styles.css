@@ -1681,3 +1681,416 @@ button:disabled {
   width: 100%;
   max-height: 100%;
 }
+
+/* ───────── Cyber-brain HUD theme (Brain / Agents) ───────── */
+
+.brain-panel,
+.agent-panel {
+  --cy: #3ff5d7;
+  --cy-hi: #b6fff2;
+  --cy-dim: rgba(63, 245, 215, 0.18);
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 55%, rgba(20, 120, 105, 0.18), transparent 70%),
+    linear-gradient(180deg, #03100e, #020807);
+  border-color: rgba(63, 245, 215, 0.28);
+  box-shadow:
+    inset 0 0 40px rgba(63, 245, 215, 0.06),
+    0 0 18px rgba(63, 245, 215, 0.05);
+  isolation: isolate;
+}
+
+/* perspective floor grid, like a holo-table */
+.brain-panel::before,
+.agent-panel::before {
+  content: '';
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  bottom: 0;
+  height: 160%;
+  background-image:
+    linear-gradient(rgba(63, 245, 215, 0.24) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(63, 245, 215, 0.24) 1px, transparent 1px);
+  background-size: 34px 34px;
+  transform: perspective(500px) rotateX(58deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, #000 0%, transparent 70%);
+  animation: grid-scroll 4s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes grid-scroll {
+  to {
+    background-position: 0 34px;
+  }
+}
+
+/* scanlines + slow rolling bright band + corner brackets */
+.brain-panel::after,
+.agent-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, transparent 0%, rgba(63, 245, 215, 0.07) 50%, transparent 100%) 0 -200px / 100% 160px no-repeat,
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.32) 2px 3px),
+    linear-gradient(var(--cy), var(--cy)) left 6px top 6px / 14px 2px no-repeat,
+    linear-gradient(var(--cy), var(--cy)) left 6px top 6px / 2px 14px no-repeat,
+    linear-gradient(var(--cy), var(--cy)) right 6px bottom 6px / 14px 2px no-repeat,
+    linear-gradient(var(--cy), var(--cy)) right 6px bottom 6px / 2px 14px no-repeat;
+  animation: band-roll 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes band-roll {
+  to {
+    background-position: 0 calc(100% + 200px), 0 0, left 6px top 6px, left 6px top 6px, right 6px bottom 6px,
+      right 6px bottom 6px;
+  }
+}
+
+.brain-panel .panel-head,
+.agent-panel .panel-head {
+  font-family: var(--mono);
+  color: var(--cy-hi);
+  text-shadow: 0 0 8px rgba(63, 245, 215, 0.6);
+  letter-spacing: 0.16em;
+  border-bottom: 1px solid rgba(63, 245, 215, 0.22);
+  background: linear-gradient(90deg, rgba(63, 245, 215, 0.1), transparent 60%);
+}
+
+.brain-panel .panel-head > span:first-child::before,
+.agent-panel .panel-head > span:first-child::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  vertical-align: 1px;
+  background: var(--cy);
+  box-shadow: 0 0 8px var(--cy);
+  animation: hud-blink 1.4s steps(2, start) infinite;
+}
+
+.agent-panel .panel-hint {
+  color: rgba(182, 255, 242, 0.5);
+  text-shadow: none;
+}
+
+@keyframes hud-blink {
+  to {
+    opacity: 0.2;
+  }
+}
+
+/* Brain graph */
+.brain-graph,
+.agent-net {
+  overflow: visible;
+}
+
+.brain-graph .edge {
+  stroke: rgba(63, 245, 215, 0.32);
+  stroke-width: 1.1;
+}
+
+.brain-graph .edge-flow {
+  stroke: #3ff5d7;
+  stroke-width: 1.6;
+  stroke-dasharray: 2 14;
+  opacity: 0.7;
+  animation: edge-stream 1.6s linear infinite;
+  filter: drop-shadow(0 0 3px #3ff5d7);
+}
+
+@keyframes edge-stream {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.brain-graph .node rect {
+  fill: rgba(2, 20, 18, 0.82);
+  stroke-width: 1.2;
+}
+
+.brain-graph .node-body {
+  filter: drop-shadow(0 0 5px rgba(63, 245, 215, 0.35));
+}
+
+.brain-graph .node-label {
+  fill: #e8fffb;
+  letter-spacing: 0.02em;
+}
+
+.brain-graph .node-sub {
+  fill: rgba(182, 255, 242, 0.62);
+  font-family: var(--mono);
+}
+
+.brain-graph .node-code {
+  fill: rgba(63, 245, 215, 0.6);
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: 0.1em;
+}
+
+.brain-graph .node-bracket {
+  fill: none;
+  stroke-width: 1.4;
+}
+
+.brain-graph .k-part rect,
+.brain-graph .k-part .node-bracket {
+  stroke: #3fc8ff;
+}
+.brain-graph .k-part rect {
+  fill: rgba(5, 36, 58, 0.9);
+}
+.brain-graph .k-gen rect,
+.brain-graph .k-gen .node-bracket {
+  stroke: #7fb3aa;
+}
+.brain-graph .k-rev rect,
+.brain-graph .k-rev .node-bracket {
+  stroke: #ff9a2e;
+}
+.brain-graph .k-rev rect {
+  fill: rgba(40, 20, 4, 0.88);
+}
+.brain-graph .k-doc rect,
+.brain-graph .k-doc .node-bracket {
+  stroke: #4dff9a;
+}
+.brain-graph .k-doc rect {
+  fill: rgba(4, 34, 20, 0.88);
+}
+
+.brain-graph .core-rings ellipse {
+  fill: none;
+  stroke: #3fc8ff;
+}
+
+.brain-graph .core-rings .ring-a {
+  stroke-width: 1;
+  stroke-dasharray: 3 6 18 6;
+  opacity: 0.55;
+  animation: ring-run 6s linear infinite;
+}
+
+.brain-graph .core-rings .ring-b {
+  stroke-width: 0.8;
+  stroke-dasharray: 1 5;
+  opacity: 0.35;
+  animation: ring-run 9s linear infinite reverse;
+}
+
+@keyframes ring-run {
+  to {
+    stroke-dashoffset: -132;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.legend .lg {
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.lg.k-part {
+  background: #3fc8ff;
+  box-shadow: 0 0 6px #3fc8ff;
+}
+.lg.k-gen {
+  background: #7fb3aa;
+}
+.lg.k-rev {
+  background: #ff9a2e;
+  box-shadow: 0 0 6px #ff9a2e;
+}
+.lg.k-doc {
+  background: #4dff9a;
+  box-shadow: 0 0 6px #4dff9a;
+}
+
+/* Agent network */
+.island circle {
+  fill-opacity: 0.05;
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.island text {
+  font-family: var(--mono);
+  letter-spacing: 0.14em;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.island .island-orbit {
+  animation: spin 30s linear infinite;
+}
+
+.island.d-manufacturing .island-orbit {
+  animation-direction: reverse;
+  animation-duration: 24s;
+}
+
+.island .island-ticks {
+  fill: none !important;
+  stroke-width: 3;
+  stroke-dasharray: 0.6 7;
+  opacity: 0.45;
+}
+
+.island .island-arc {
+  fill: none;
+  stroke-width: 1.6;
+  opacity: 0.8;
+}
+
+.island.d-design circle,
+.island.d-design .island-arc {
+  fill: #3fc8ff;
+  stroke: #3fc8ff;
+}
+.island.d-design text {
+  fill: #8fe0ff;
+  color: #3fc8ff;
+}
+.island.d-manufacturing circle,
+.island.d-manufacturing .island-arc {
+  fill: #c08bff;
+  stroke: #c08bff;
+}
+.island.d-manufacturing text {
+  fill: #dcc1ff;
+  color: #c08bff;
+}
+.island.d-governance circle,
+.island.d-governance .island-arc {
+  fill: #3ff5a0;
+  stroke: #3ff5a0;
+}
+.island.d-governance text {
+  fill: #a8ffd5;
+  color: #3ff5a0;
+}
+.island .island-arc {
+  fill: none !important;
+}
+
+.route-line {
+  stroke: rgba(63, 245, 215, 0.3);
+  stroke-width: 1.1;
+}
+
+.route-pulse {
+  fill: none;
+  stroke: #b6fff2;
+  stroke-width: 1.6;
+  stroke-dasharray: 4 96;
+  animation: route-pulse 3.2s linear infinite;
+  filter: drop-shadow(0 0 3px #3ff5d7);
+}
+
+@keyframes route-pulse {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.route.is-added .route-line {
+  stroke: #ff9a2e;
+  filter: drop-shadow(0 0 6px rgba(255, 154, 46, 0.8));
+}
+
+.neuron .core {
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 5px currentColor);
+}
+
+.neuron .orbit {
+  fill: none;
+  stroke-width: 1;
+  stroke-dasharray: 10 4 2 4;
+  opacity: 0.6;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 9s linear infinite;
+}
+
+.neuron.d-design .core {
+  fill: #052a40;
+  stroke: #3fc8ff;
+  color: #3fc8ff;
+}
+.neuron.d-design .halo,
+.neuron.d-design .orbit {
+  fill: #3fc8ff;
+  stroke: #3fc8ff;
+}
+.neuron.d-manufacturing .core {
+  fill: #24104a;
+  stroke: #c08bff;
+  color: #c08bff;
+}
+.neuron.d-manufacturing .halo,
+.neuron.d-manufacturing .orbit {
+  fill: #c08bff;
+  stroke: #c08bff;
+}
+.neuron.d-governance .core {
+  fill: #053a28;
+  stroke: #3ff5a0;
+  color: #3ff5a0;
+}
+.neuron.d-governance .halo,
+.neuron.d-governance .orbit {
+  fill: #3ff5a0;
+  stroke: #3ff5a0;
+}
+.neuron .orbit {
+  fill: none !important;
+}
+
+.neuron.is-updated .core {
+  stroke: #ff9a2e;
+  color: #ff9a2e;
+}
+
+.neuron.is-talking .orbit {
+  opacity: 1;
+  stroke-width: 1.6;
+  animation-duration: 1.6s;
+}
+
+.agent-label {
+  fill: #e8fffb;
+  letter-spacing: 0.04em;
+}
+
+.agent-version {
+  fill: #e8fffb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brain-panel::before,
+  .agent-panel::before,
+  .brain-panel::after,
+  .agent-panel::after,
+  .brain-graph .edge-flow,
+  .brain-graph .core-rings ellipse,
+  .island .island-orbit,
+  .route-pulse,
+  .neuron .orbit {
+    animation: none;
+  }
+}
